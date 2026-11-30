@@ -1,15 +1,34 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+import SettingsHeader from '~/components/settings/SettingsHeader.vue'
+import SettingsTabs, { type SettingsTabId } from '~/components/settings/SettingsTabs.vue'
+import SettingsStorefrontTab from '~/components/settings/SettingsStorefrontTab.vue'
+import SettingsSecondaryTab from '~/components/settings/SettingsSecondaryTab.vue'
+import { useProducts } from '~/composables/useProducts'
+
 useHead({
-  title: 'Storefront Settings | Pet Mall',
-  meta: [{ name: 'description', content: 'Configure your Pet Mall vendor storefront preferences.' }],
+  title: 'Vendor Settings • Velvet Paws Atelier | Pet Mall',
+  meta: [{ name: 'description', content: 'Configure your Pet Mall vendor storefront profile, operating hours, policies, and notifications.' }],
 })
+
+const { showToast } = useProducts()
+const activeTab = ref<SettingsTabId>('storefront')
+
+const handleSaveChanges = () => {
+  showToast('Vendor storefront settings saved (static UI preview).')
+}
 </script>
 
 <template>
-  <section class="rounded-2xl border border-warm-200/90 bg-white p-6 shadow-card">
-    <h1 class="text-xl font-bold text-stone-900">Storefront Settings</h1>
-    <p class="mt-1 text-sm text-stone-500">
-      Configure your shop profile, fulfillment policies, and notification preferences.
-    </p>
-  </section>
+  <div class="space-y-6">
+    <!-- Top Settings Header -->
+    <SettingsHeader @save-changes="handleSaveChanges" />
+
+    <!-- Navigation Tabs -->
+    <SettingsTabs v-model:active-tab="activeTab" />
+
+    <!-- Active Tab Content -->
+    <SettingsStorefrontTab v-if="activeTab === 'storefront'" />
+    <SettingsSecondaryTab v-else :tab="activeTab" />
+  </div>
 </template>
