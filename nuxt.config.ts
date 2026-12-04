@@ -29,6 +29,8 @@ export default defineNuxtConfig({
   $production: {
     routeRules: {
       '/**': { isr: true },
+      '/marketplace': { isr: false, headers: { 'cache-control': 'no-store' } },
+      '/marketplace/**': { isr: false, headers: { 'cache-control': 'no-store' } },
     },
   },
   $development: {

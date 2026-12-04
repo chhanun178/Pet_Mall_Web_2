@@ -21,6 +21,7 @@
           </p>
         </div>
 
+        <slot name="links">
         <!-- Col 2: Shop & Explore -->
         <div>
           <h3 class="text-xs font-bold uppercase tracking-wider text-stone-200 mb-3">Shop & Explore</h3>
@@ -66,6 +67,7 @@
             </button>
           </form>
         </div>
+        </slot>
       </div>
 
       <!-- Bottom Bar -->
@@ -73,7 +75,7 @@
         <div>
           © 2025 Pet Mall Commerce Inc. All rights reserved. Crafted with care for animals and their people.
         </div>
-        <div class="flex items-center gap-6">
+        <div v-if="!$slots.links" class="flex items-center gap-6">
           <a href="#" class="hover:text-stone-300 transition-colors">Privacy Policy</a>
           <a href="#" class="hover:text-stone-300 transition-colors">Terms of Service</a>
           <a href="#" class="hover:text-stone-300 transition-colors">Merchant Portal</a>
