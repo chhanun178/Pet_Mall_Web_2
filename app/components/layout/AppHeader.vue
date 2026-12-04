@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { useAuth } from '~/composables/auth/useAuth'
 
-defineProps<{ catalog?: boolean }>()
+withDefaults(defineProps<{
+  catalog?: boolean
+  homeTo?: string
+  hideNotifications?: boolean
+  responsiveNavigation?: boolean
+}>(), { homeTo: '/' })
+
 const mounted = ref(false)
 onMounted(() => { mounted.value = true })
 
@@ -15,11 +21,14 @@ const {
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 h-12 box-border bg-white border-b border-warm-200/80">
-    <div class="max-w-[1600px] mx-auto px-4 h-full flex items-center justify-between">
+  <header class="sticky top-0 z-40 box-border border-b border-warm-200/80 bg-white" :class="{ 'h-12': !responsiveNavigation }">
+    <div
+      class="mx-auto flex h-full max-w-[1600px] items-center justify-between px-4"
+      :class="{ 'flex-wrap gap-x-4 gap-y-2 py-2 md:flex-nowrap': responsiveNavigation }"
+    >
       <!-- Left: Logo -->
-      <div class="flex items-center">
-        <NuxtLink to="/" class="flex items-center gap-2 group">
+      <div class="flex shrink-0 items-center">
+        <NuxtLink :to="homeTo" class="flex items-center gap-2 group">
           <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-600 font-bold group-hover:bg-brand-500 group-hover:text-white transition-colors">
             <svg class="w-4.5 h-4.5 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24">
               <ellipse cx="8.5" cy="5" rx="2" ry="3"/>
@@ -33,11 +42,14 @@ const {
         </NuxtLink>
       </div>
 
-      <slot name="navigation" />
+      <div v-if="responsiveNavigation" class="order-last min-w-0 grow basis-full md:order-none md:basis-auto">
+        <slot name="navigation" />
+      </div>
+      <slot v-else name="navigation" />
 
       <!-- Right Actions: Notifications & Auth Profile -->
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <button class="relative p-1.5 rounded-full text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors" title="Notifications">
+      <div class="flex shrink-0 items-center gap-2.5 sm:gap-3">
+        <button v-if="!hideNotifications" class="relative p-1.5 rounded-full text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors" title="Notifications">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
           </svg>
@@ -46,7 +58,7 @@ const {
 
         <!-- Authenticated State -->
         <div
-          v-if="isAuthenticated && (!catalog || mounted)"
+          v-if="isAuthenticated && (mounted || (!catalog && !responsiveNavigation))"
           class="flex items-center gap-2.5 pl-2.5 sm:pl-3 border-l border-warm-200"
         >
           <NuxtLink
