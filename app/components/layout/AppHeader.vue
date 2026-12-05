@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { useAuth } from '~/composables/auth/useAuth'
+import { useUnreadMessages } from '~/composables/chat/useMessages'
 
 withDefaults(defineProps<{
   catalog?: boolean
   homeTo?: string
   hideNotifications?: boolean
   responsiveNavigation?: boolean
+  /** Span the full window width (dashboard app shell) instead of the centered 1600px container. */
+  fluid?: boolean
 }>(), { homeTo: '/' })
 
 const mounted = ref(false)
@@ -14,17 +17,22 @@ onMounted(() => { mounted.value = true })
 const {
   isAuthenticated,
   isVendor,
+  isCustomer,
   displayName,
   initials,
   logout,
 } = useAuth()
+const { unread } = useUnreadMessages()
 </script>
 
 <template>
   <header class="sticky top-0 z-40 box-border border-b border-warm-200/80 bg-white" :class="{ 'h-12': !responsiveNavigation }">
     <div
-      class="mx-auto flex h-full max-w-[1600px] items-center justify-between px-4"
-      :class="{ 'flex-wrap gap-x-4 gap-y-2 py-2 md:flex-nowrap': responsiveNavigation }"
+      class="mx-auto flex h-full items-center justify-between"
+      :class="[
+        fluid ? 'max-w-none px-4 md:px-6' : 'max-w-[1600px] px-4',
+        { 'flex-wrap gap-x-4 gap-y-2 py-2 md:flex-nowrap': responsiveNavigation },
+      ]"
     >
       <!-- Left: Logo -->
       <div class="flex shrink-0 items-center">
@@ -58,9 +66,25 @@ const {
 
         <!-- Authenticated State -->
         <div
-          v-if="isAuthenticated && (mounted || (!catalog && !responsiveNavigation))"
+          v-if="mounted && isAuthenticated"
           class="flex items-center gap-2.5 pl-2.5 sm:pl-3 border-l border-warm-200"
         >
+          <NuxtLink
+            v-if="isCustomer"
+            to="/messages"
+            class="relative p-1.5 rounded-full text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors"
+            :aria-label="unread > 0 ? `Messages, ${unread} unread` : 'Messages'"
+            title="Messages"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            <span
+              v-if="unread > 0"
+              class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#E53E3E] text-white text-[10px] font-bold leading-4 text-center ring-2 ring-white"
+              aria-hidden="true"
+            >{{ unread > 99 ? '99+' : unread }}</span>
+          </NuxtLink>
           <NuxtLink
             to="/profile"
             class="flex items-center gap-2 group"
@@ -100,7 +124,7 @@ const {
 
         <!-- Guest State -->
         <div
-          v-else-if="!catalog || mounted"
+          v-else-if="mounted"
           class="flex items-center gap-2 pl-2.5 sm:pl-3 border-l border-warm-200"
         >
           <NuxtLink

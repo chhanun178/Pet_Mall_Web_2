@@ -103,8 +103,9 @@
       <!-- Footer Buttons -->
       <div class="flex items-center justify-between pt-3 border-t border-warm-100">
         <a
-          :href="selectedOrder.trackingUrl || '#'"
+          :href="safeExternalUrl(selectedOrder.trackingUrl) || '#'"
           target="_blank"
+          rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800"
         >
           <span>Open on Carrier Portal</span>

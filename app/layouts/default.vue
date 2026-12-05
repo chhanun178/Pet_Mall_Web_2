@@ -7,7 +7,11 @@ const { isVendor, logout } = useAuth()
 const route = useRoute()
 const catalog = computed(() => route.meta.inventoryCatalog === true)
 const services = computed(() => route.query.type === 'service')
-const desktopOnly = computed(() => isVendor.value && !catalog.value)
+// Auth is restored client-side only, so decide after mount to keep the server
+// and client markup identical (avoids hydration mismatches).
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+const desktopOnly = computed(() => mounted.value && isVendor.value && !catalog.value)
 
 useHead(() => ({
   link: catalog.value ? [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' }] : [],
@@ -17,7 +21,7 @@ useHead(() => ({
 <template>
   <div class="min-h-screen flex flex-col bg-warm-50 text-stone-800 font-sans selection:bg-brand-500 selection:text-white" :class="{ 'catalog-layout': catalog }">
     <!-- Top Global Header -->
-    <LayoutAppHeader :catalog="catalog" :class="{ 'catalog-navbar': catalog }">
+    <LayoutAppHeader :catalog="catalog" fluid :class="{ 'catalog-navbar': catalog }">
       <template v-if="catalog" #navigation>
         <nav aria-label="Catalog listings" class="hidden items-center gap-6 text-sm font-semibold text-[#584237] sm:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2">
           <NuxtLink to="/products" :aria-current="!services ? 'page' : undefined" :class="{ 'text-[#9d4300]': !services }">Products</NuxtLink>
@@ -35,7 +39,7 @@ useHead(() => ({
 
     <!-- Main App Body with Sidebar & Content -->
     <div
-      class="flex-1 max-w-[1600px] w-full mx-auto px-4 relative items-start"
+      class="flex-1 w-full relative items-start"
       :class="[desktopOnly ? 'hidden lg:flex' : 'flex', { 'catalog-shell': catalog }]"
     >
       <!-- Left Navigation Sidebar -->
@@ -43,8 +47,10 @@ useHead(() => ({
 
       <!-- Main Page Content -->
       <div class="min-w-0 flex-1">
-        <main class="py-6 pl-0 md:pl-4" :class="{ 'catalog-main': catalog }">
-          <slot />
+        <main class="px-4 py-6 md:px-8 md:py-8" :class="{ 'catalog-main': catalog }">
+          <div class="mx-auto w-full max-w-[1600px]">
+            <slot />
+          </div>
         </main>
         <template v-if="catalog">
           <LayoutTrustBadges class="catalog-trust" />
