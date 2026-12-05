@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import BaseButton from '~/components/ui/BaseButton.vue'
 import { formatProductPrice } from '~/utils/formatProductPrice'
+import { useAuth } from '~/composables/auth/useAuth'
 
 definePageMeta({ layout: 'marketplace' })
 
@@ -20,6 +21,18 @@ useSeoMeta({
 })
 
 const petTypes = { all: 'All pets', dogs: 'Dogs', cats: 'Cats', other: 'Other pets' }
+
+const { isAuthenticated, isCustomer } = useAuth()
+const messageOpen = ref(false)
+const authReady = ref(false)
+onMounted(() => { authReady.value = true })
+
+function openMessageSeller() {
+  if (!isAuthenticated.value) {
+    return navigateTo({ path: '/auth/login', query: { redirect: route.fullPath } })
+  }
+  messageOpen.value = true
+}
 </script>
 
 <template>
@@ -103,10 +116,26 @@ const petTypes = { all: 'All pets', dogs: 'Dogs', cats: 'Cats', other: 'Other pe
             </BaseButton>
             <div class="grid gap-2 min-[420px]:grid-cols-2">
               <BaseButton disabled aria-describedby="listing-actions-status">Save to favorites</BaseButton>
-              <BaseButton disabled aria-describedby="listing-actions-status">Message seller</BaseButton>
+              <BaseButton
+                :disabled="!authReady || (isAuthenticated && !isCustomer)"
+                :aria-expanded="messageOpen"
+                aria-controls="message-seller-panel"
+                @click="openMessageSeller"
+              >
+                Message seller
+              </BaseButton>
+            </div>
+            <div v-if="messageOpen && isCustomer" id="message-seller-panel">
+              <MarketplaceMessageSellerForm
+                :product-id="product.id"
+                :product-name="product.name"
+                :seller-name="product.sellerName"
+                @close="messageOpen = false"
+              />
             </div>
             <p id="listing-actions-status" class="text-sm text-stone-600">
-              {{ product.type === 'service' ? 'Booking' : 'Cart' }}, favorites, and seller messaging are currently unavailable.
+              {{ product.type === 'service' ? 'Booking' : 'Cart' }} and favorites are currently unavailable.
+              <template v-if="authReady && isAuthenticated && !isCustomer">Seller messaging is for customer accounts.</template>
             </p>
           </div>
         </section>

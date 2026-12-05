@@ -1,6 +1,8 @@
 <script setup lang="ts">
 interface Props {
   mode: 'customer' | 'vendor'
+  /** Stretch to the parent's height instead of enforcing a minimum height. */
+  fit?: boolean
 }
 
 const props = defineProps<Props>()
@@ -30,7 +32,8 @@ const headlineLine2 = computed(() =>
 
 <template>
   <div
-    class="relative w-full h-full min-h-[560px] lg:min-h-[640px] rounded-[24px] overflow-hidden bg-petdark select-none"
+    class="relative w-full h-full rounded-[24px] overflow-hidden bg-petdark select-none"
+    :class="props.fit ? 'min-h-0' : 'min-h-[560px] lg:min-h-[640px]'"
   >
     <img
       :src="heroImage"

@@ -10,8 +10,9 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   if (isAuthenticated.value && (user.value?.role === 'VENDOR' || user.value?.role === 'ADMIN')) return
 
+  // Signed-in customers who open the vendor inbox go to their own inbox instead.
   const redirect = isAuthenticated.value
-    ? '/profile'
+    ? (to.path.startsWith('/chat') && user.value?.role === 'CUSTOMER' ? { path: '/messages', query: to.query } : '/profile')
     : { path: '/auth/login', query: { role: 'vendor', redirect: to.fullPath } }
 
   if (nuxt.isHydrating && nuxt.payload.serverRendered) {
