@@ -1,0 +1,60 @@
+<script setup lang="ts">
+import { formatMoney, useCart } from '~/composables/cart/useCart'
+import { COURIER_FEE_CENTS, FREE_DELIVERY_THRESHOLD_CENTS } from '~/composables/cart/mockData'
+import type { FulfillmentId } from '~/types/storefront'
+
+const { fulfillment } = useCart()
+
+const options: { id: FulfillmentId, title: string, lines: string[], price: string, badge: string, badgeClass: string }[] = [
+  {
+    id: 'courier',
+    title: 'Standard Fast Courier',
+    lines: ['Doorstep delivery in 1–2 hours', `Free on orders over ${formatMoney(FREE_DELIVERY_THRESHOLD_CENTS)}`],
+    price: formatMoney(COURIER_FEE_CENTS),
+    badge: 'FAST',
+    badgeClass: 'bg-brand-600 text-white',
+  },
+  {
+    id: 'pickup',
+    title: 'Store Counter Pickup',
+    lines: ['Velvet Paws Stall, 214 Alder St, Portland', 'Free pickup · bring your order code'],
+    price: 'Free',
+    badge: 'Ready Today',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+  },
+]
+</script>
+
+<template>
+  <section aria-labelledby="fulfillment-title">
+    <h2 id="fulfillment-title" class="mb-3 text-sm font-bold text-[#141b2b]">Fulfillment Preference</h2>
+    <div class="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-labelledby="fulfillment-title">
+      <button
+        v-for="option in options"
+        :key="option.id"
+        type="button"
+        role="radio"
+        :aria-checked="fulfillment === option.id"
+        class="flex items-start gap-3 rounded-2xl border bg-white p-4 text-left transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-500"
+        :class="fulfillment === option.id ? 'border-brand-500 ring-2 ring-brand-500/15 shadow-card-hover' : 'border-warm-200 hover:border-brand-300'"
+        @click="fulfillment = option.id"
+      >
+        <span
+          class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border-2"
+          :class="fulfillment === option.id ? 'border-brand-600' : 'border-warm-300'"
+          aria-hidden="true"
+        >
+          <span v-if="fulfillment === option.id" class="h-2.5 w-2.5 rounded-full bg-brand-600" />
+        </span>
+        <span class="min-w-0 flex-1">
+          <span class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-bold text-[#141b2b]">{{ option.title }}</span>
+            <span class="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" :class="option.badgeClass">{{ option.badge }}</span>
+          </span>
+          <span v-for="line in option.lines" :key="line" class="mt-1 block text-xs text-stone-500">{{ line }}</span>
+        </span>
+        <span class="shrink-0 text-sm font-bold" :class="option.price === 'Free' ? 'text-emerald-600' : 'text-[#141b2b]'">{{ option.price }}</span>
+      </button>
+    </div>
+  </section>
+</template>
