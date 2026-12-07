@@ -1,0 +1,71 @@
+// Customer storefront types for the static Cart & Favorites UI (frontend mock data only).
+
+export type PetId = 'buster' | 'milo' | 'luna'
+
+export interface PetProfile {
+  id: PetId
+  name: string
+  breed: string
+  image: string
+}
+
+export interface Merchant {
+  id: string
+  name: string
+  logo: string
+  badge: string
+}
+
+export interface CartItem {
+  id: string
+  name: string
+  description: string
+  priceCents: number
+  image: string
+  badges: string[]
+  merchantId: string
+  petId: PetId
+  quantity: number
+}
+
+export type CartProductInput = Omit<CartItem, 'quantity'>
+
+export type FulfillmentId = 'courier' | 'pickup'
+
+export interface Recommendation extends CartProductInput {
+  shortDescription: string
+}
+
+export type FavoriteKind = 'product' | 'service'
+export type FavoriteCategory = 'canine' | 'feline' | 'service'
+export type Availability = 'in-stock' | 'low-stock' | 'out-of-stock' | 'bookable'
+
+export interface FavoriteItem {
+  id: string
+  kind: FavoriteKind
+  category: FavoriteCategory
+  name: string
+  boutique: string
+  merchantId: string
+  image: string
+  rating: number
+  reviews: number
+  priceCents: number
+  detail: string
+  availability: Availability
+  petId: PetId
+  savedOrder: number
+}
+
+export interface Boutique {
+  id: string
+  name: string
+  image: string
+  badge: string
+  description: string
+  rating: number
+  stat: string
+  location: string
+  cta: string
+  mode: 'alerts' | 'bookmarked'
+}
