@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Static Favorites & Wishlist UI (frontend only). All data comes from mock state in composables/favorites.
 import { useCart, useStorefrontToast } from '~/composables/cart/useCart'
 import { PETS } from '~/composables/cart/mockData'
 import { useFavorites } from '~/composables/favorites/useFavorites'
@@ -8,7 +7,7 @@ import type { FavoriteCategory, FavoriteItem, PetId } from '~/types/storefront'
 definePageMeta({ layout: 'storefront' })
 useHead({ title: 'Favorites & Wishlist | PetMall' })
 
-const { items, boutiques, favoriteIds, followedBoutiqueIds, isFavorite, savedCount, toggleFavorite, isPurchasable, toCartProduct } = useFavorites()
+const { items: saved, boutiques, toggleBoutique, followedBoutiqueIds, isFavorite, savedCount, toggleFavorite, isPurchasable, toCartProduct } = useFavorites()
 const cart = useCart()
 const { showToast } = useStorefrontToast()
 
@@ -24,7 +23,6 @@ const availability = ref<AvailabilityFilter>('all')
 const sort = ref<Sort>('recent')
 const showAll = ref(false)
 
-const saved = computed(() => items.filter(item => favoriteIds.value.includes(item.id)))
 const countFor = (category: FavoriteCategory) => saved.value.filter(item => item.category === category).length
 const petCount = (petId: PetId) => saved.value.filter(item => item.petId === petId).length
 
@@ -51,7 +49,7 @@ const sorters: Record<Sort, (a: FavoriteItem, b: FavoriteItem) => number> = {
 
 const filtered = computed(() => {
   const term = search.value.trim().toLowerCase()
-  return items
+  return saved.value
     .filter(item => activeTab.value === 'all' || item.category === activeTab.value)
     .filter(item => activePet.value === 'all' || item.petId === activePet.value)
     .filter(item => availability.value === 'all' || item.availability === availability.value)
@@ -77,14 +75,7 @@ function addAllInStock() {
     showToast('Every in-stock favorite is already in your cart')
     return
   }
-  ready.forEach(item => cart.add(toCartProduct(item), 1, false))
-  showToast(`Added ${ready.length} in-stock item${ready.length === 1 ? '' : 's'} to cart`)
-}
-
-function toggleBoutique(id: string) {
-  followedBoutiqueIds.value = followedBoutiqueIds.value.includes(id)
-    ? followedBoutiqueIds.value.filter(entry => entry !== id)
-    : [...followedBoutiqueIds.value, id]
+  void cart.addMany(ready.map(toCartProduct))
 }
 
 function resetFilters() {
@@ -231,7 +222,7 @@ const chipClass = (active: boolean) => active
               :item="item"
               :favorite="isFavorite(item.id)"
               :in-cart="inCart(item.id)"
-              @toggle="toggleFavorite(item.id)"
+              @toggle="toggleFavorite(item)"
               @move-to-cart="moveToCart(item)"
               @book="showToast(`Booking for ${item.name} opens soon`)"
             />

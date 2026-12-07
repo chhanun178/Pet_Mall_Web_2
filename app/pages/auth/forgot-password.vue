@@ -112,7 +112,7 @@ async function handleResetPassword() {
       void navigateTo({
         path: '/auth/login',
         query: {
-          reset: 'success',
+          reset: 'success', redirect: route.query.redirect,
           ...(isVendor.value ? { role: 'vendor' } : {}),
         },
       })
@@ -148,7 +148,7 @@ async function handleResetPassword() {
             <NuxtLink
               :to="{
                 path: '/auth/login',
-                query: isVendor ? { role: 'vendor' } : undefined,
+                query: { role: isVendor ? 'vendor' : undefined, redirect: route.query.redirect },
               }"
               class="w-10 h-10 rounded-full border border-warm-200 flex items-center justify-center text-stone-600 hover:bg-warm-50 hover:text-stone-900 transition-colors"
               aria-label="Back to sign in"
@@ -381,7 +381,7 @@ async function handleResetPassword() {
           <NuxtLink
             :to="{
               path: '/auth/login',
-              query: isVendor ? { role: 'vendor' } : undefined,
+              query: { role: isVendor ? 'vendor' : undefined, redirect: route.query.redirect },
             }"
             class="font-semibold hover:underline ml-1"
             :class="isVendor ? 'text-[#1B6B52]' : 'text-brand-600'"

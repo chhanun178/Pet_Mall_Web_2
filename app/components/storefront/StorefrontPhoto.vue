@@ -20,7 +20,7 @@ onMounted(() => {
 <template>
   <div class="relative overflow-hidden bg-[#f6ebe7]">
     <img
-      v-if="!failed"
+      v-if="src && !failed"
       ref="img"
       :src="src"
       :alt="alt"

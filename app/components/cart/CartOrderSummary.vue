@@ -10,8 +10,8 @@ const { showToast } = useStorefrontToast()
 const code = ref('')
 const feedback = ref<{ ok: boolean, message: string } | null>(null)
 
-function apply() {
-  feedback.value = applyCoupon(code.value)
+async function apply() {
+  feedback.value = await applyCoupon(code.value)
   if (feedback.value.ok) code.value = ''
 }
 

@@ -3,7 +3,7 @@ import { useAuth } from '~/composables/auth/useAuth'
 import { useProducts } from '~/composables/useProducts'
 
 const { toastMessage } = useProducts()
-const { isVendor, logout } = useAuth()
+const { isVendor, user, logout } = useAuth()
 const route = useRoute()
 const catalog = computed(() => route.meta.inventoryCatalog === true)
 const services = computed(() => route.query.type === 'service')
@@ -19,9 +19,9 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col bg-warm-50 text-stone-800 font-sans selection:bg-brand-500 selection:text-white" :class="{ 'catalog-layout': catalog }">
+  <div v-if="mounted && (isVendor || user?.role === 'ADMIN')" class="min-h-screen flex flex-col bg-warm-50 text-stone-800 font-sans selection:bg-brand-500 selection:text-white" :class="{ 'catalog-layout': catalog }">
     <!-- Top Global Header -->
-    <LayoutAppHeader :catalog="catalog" fluid :class="{ 'catalog-navbar': catalog }">
+    <LayoutAppHeader home-to="/vendor/dashboard" :catalog="catalog" fluid :class="{ 'catalog-navbar': catalog }">
       <template v-if="catalog" #navigation>
         <nav aria-label="Catalog listings" class="hidden items-center gap-6 text-sm font-semibold text-[#584237] sm:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2">
           <NuxtLink to="/products" :aria-current="!services ? 'page' : undefined" :class="{ 'text-[#9d4300]': !services }">Products</NuxtLink>

@@ -75,6 +75,7 @@ export default defineNuxtConfig({
           'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
         },
       },
+      '/': { isr: false, headers: { 'cache-control': 'no-store' } },
       '/marketplace': { isr: false, headers: { 'cache-control': 'no-store' } },
       '/marketplace/**': { isr: false, headers: { 'cache-control': 'no-store' } },
     },

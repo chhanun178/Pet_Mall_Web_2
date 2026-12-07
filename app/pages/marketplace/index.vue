@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ListingType, PetType } from '~/types/products'
 
-definePageMeta({ layout: 'marketplace' })
+definePageMeta({ layout: 'marketplace', alias: ['/'] })
 useSeoMeta({
   title: 'Shop for Pets | PetMall',
   description: 'Find pet products and services from independent sellers on PetMall.',

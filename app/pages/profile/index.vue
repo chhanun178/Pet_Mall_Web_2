@@ -2,6 +2,7 @@
 import { useAuth } from '~/composables/auth/useAuth'
 
 definePageMeta({
+  layout: false,
   middleware: ['auth'],
 })
 
@@ -17,6 +18,7 @@ onMounted(async () => {
 </script>
 
 <template>
+  <NuxtLayout :name="isVendor ? 'default' : 'marketplace'">
   <div class="max-w-3xl space-y-6">
     <div class="bg-white rounded-2xl border border-warm-200 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="flex items-center gap-4">
@@ -105,4 +107,5 @@ onMounted(async () => {
       </div>
     </div>
   </div>
+  </NuxtLayout>
 </template>

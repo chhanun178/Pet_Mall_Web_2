@@ -1,5 +1,10 @@
 <script setup lang="ts">
-const notes = useState('storefront_cart_delivery_notes', () => '')
+const { data, change } = useShopping()
+const notes = ref(data.value.notes)
+watch(() => data.value.notes, value => { notes.value = value })
+function saveNotes() {
+  if (notes.value !== data.value.notes) void change({ type: 'notes', value: notes.value })
+}
 const max = 300
 </script>
 
@@ -13,6 +18,7 @@ const max = 300
     <textarea
       id="delivery-notes"
       v-model="notes"
+      @change="saveNotes"
       rows="4"
       :maxlength="max"
       placeholder="e.g. Gate code #4821 · Buster barks but is friendly · Leave by the side door in the shade"

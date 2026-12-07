@@ -176,7 +176,7 @@ export const useAuth = () => {
     return res.user
   }
 
-  async function logout(redirectTo = '/auth/login'): Promise<void> {
+  async function logout(redirectTo = '/'): Promise<void> {
     loading.value = true
     try {
       await $fetch(`${apiBase}/api/v1/auth/logout`, {
@@ -197,6 +197,7 @@ export const useAuth = () => {
     path: string,
     options: Parameters<typeof $fetch>[1] = {},
   ): Promise<T> {
+    const requestedBy = user.value?.id
     const request = (token: string | null) =>
       $fetch<T>(`${apiBase}${path}`, {
         ...options,
@@ -215,7 +216,7 @@ export const useAuth = () => {
         (error as { response?: { status?: number } })?.response?.status
       if (status === 401) {
         const refreshed = await refreshSession()
-        if (refreshed?.accessToken) {
+        if (refreshed?.accessToken && refreshed.user.id === requestedBy) {
           return await request(refreshed.accessToken)
         }
       }

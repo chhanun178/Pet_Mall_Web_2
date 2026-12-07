@@ -73,7 +73,7 @@ async function handleVerify() {
 
     verified.value = true
     redirectTimer = setTimeout(() => {
-      void navigateTo('/profile')
+      void navigateTo(safeRedirectPath(route.query.redirect, '/'))
     }, 1250)
   } catch (error: unknown) {
     const fetchErr = error as { data?: { message?: string | string[] } }
@@ -121,7 +121,7 @@ async function handleResend() {
           <!-- Top Bar -->
           <div class="flex items-center justify-between gap-3 mb-6">
             <NuxtLink
-              to="/auth/login"
+              :to="{ path: '/auth/login', query: { redirect: route.query.redirect } }"
               class="w-10 h-10 rounded-full border border-warm-200 flex items-center justify-center text-stone-600 hover:bg-warm-50 hover:text-stone-900 transition-colors"
               aria-label="Back to sign in"
             >
@@ -251,7 +251,7 @@ async function handleResend() {
         <div v-if="!verified" class="mt-6 text-center text-xs text-stone-500">
           Wrong email address?
           <NuxtLink
-            to="/auth/register"
+            :to="{ path: '/auth/register', query: { redirect: route.query.redirect } }"
             class="font-semibold text-brand-600 hover:underline ml-1"
           >
             Back to registration

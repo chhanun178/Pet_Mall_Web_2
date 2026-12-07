@@ -92,6 +92,7 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({ middleware: ['vendor-only'] })
 import { computed } from 'vue'
 import { useOrders } from '~/composables/useOrders'
 

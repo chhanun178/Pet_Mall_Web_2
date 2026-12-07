@@ -7,11 +7,19 @@ definePageMeta({
   fitViewport: true,
 })
 
+const route = useRoute()
+const router = useRouter()
+const browseTarget = computed(() => {
+  const target = router.resolve(safeRedirectPath(route.query.redirect))
+  const { resume, compose, ...query } = target.query
+  return { path: target.path, query, hash: target.hash }
+})
 const config = useRuntimeConfig()
 const { registerCustomer, loading } = useAuth()
 
 function handleGoogleSignIn() {
   const apiBase = (config.public.apiBase as string) || 'http://localhost:4000'
+  sessionStorage.setItem('pm.oauthReturn', safeRedirectPath(route.query.redirect))
   window.location.href = `${apiBase}/api/v1/auth/google`
 }
 
@@ -67,7 +75,7 @@ async function handleSubmit() {
 
     await navigateTo({
       path: '/auth/verify-otp',
-      query: { email: res.email },
+      query: { redirect: route.query.redirect, email: res.email },
     })
   } catch (error: unknown) {
     const fetchErr = error as {
@@ -104,7 +112,7 @@ async function handleSubmit() {
         <div class="flex items-center justify-between gap-3 mb-4 [@media(max-height:759px)]:mb-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <NuxtLink
-              to="/auth/login"
+              :to="{ path: '/auth/login', query: { redirect: route.query.redirect } }"
               class="w-10 h-10 shrink-0 rounded-full border border-warm-200 flex items-center justify-center text-stone-600 hover:bg-warm-50 hover:text-stone-900 transition-colors"
               aria-label="Back to sign in"
             >
@@ -157,7 +165,11 @@ async function handleSubmit() {
         </div>
 
         <!-- Registration Form -->
-        <form class="space-y-3 [@media(max-height:759px)]:space-y-2.5" @submit.prevent="handleSubmit">
+        <div v-if="route.query.redirect" class="mb-3 text-sm text-stone-700">
+            Create a customer account to continue and save your changes.
+            <NuxtLink :to="browseTarget" class="font-semibold text-brand-700 hover:underline">Continue browsing</NuxtLink>
+          </div>
+          <form class="space-y-3 [@media(max-height:759px)]:space-y-2.5" @submit.prevent="handleSubmit">
           <div class="grid grid-cols-2 gap-3">
             <div class="min-w-0">
               <label for="reg-name" class="block text-[13px] font-medium text-stone-700 mb-1">Full name</label>
@@ -295,7 +307,7 @@ async function handleSubmit() {
 
         <p class="mt-4 [@media(max-height:759px)]:mt-3 text-center text-xs text-stone-500">
           Already have an account?
-          <NuxtLink to="/auth/login" class="font-semibold text-brand-600 hover:underline ml-1">Sign in</NuxtLink>
+          <NuxtLink :to="{ path: '/auth/login', query: { redirect: route.query.redirect } }" class="font-semibold text-brand-600 hover:underline ml-1">Sign in</NuxtLink>
         </p>
       </div>
     </section>

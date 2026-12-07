@@ -1,20 +1,18 @@
-// Frontend-only wishlist state. In memory for this session; no backend persistence yet.
 import type { CartProductInput, FavoriteItem } from '~/types/storefront'
-import { BOUTIQUES, FAVORITES } from './mockData'
+import { BOUTIQUES } from './mockData'
 
 export function useFavorites() {
-  const favoriteIds = useState<string[]>('storefront_favorite_ids', () => FAVORITES.map(item => item.id))
-  const followedBoutiqueIds = useState<string[]>('storefront_followed_boutiques', () => BOUTIQUES.map(b => b.id))
-  const isPrivate = useState('storefront_wishlist_private', () => true)
-
-  const isFavorite = (id: string) => favoriteIds.value.includes(id)
-  const savedCount = computed(() => favoriteIds.value.length)
-
-  function toggleFavorite(id: string) {
-    favoriteIds.value = isFavorite(id)
-      ? favoriteIds.value.filter(entry => entry !== id)
-      : [...favoriteIds.value, id]
-  }
+  const { data, change } = useShopping()
+  const items = computed(() => data.value.favorites)
+  const followedBoutiqueIds = computed(() => data.value.followed)
+  const isPrivate = computed({
+    get: () => data.value.privateWishlist,
+    set: (value: boolean) => { void change({ type: 'privateWishlist', value }) },
+  })
+  const isFavorite = (id: string) => items.value.some(item => item.id === id)
+  const toggleFavorite = (item: FavoriteItem) => change({ type: 'favorite', item, saved: !isFavorite(item.id) })
+  const toggleBoutique = (id: string) => change({ type: 'follow', id, followed: !followedBoutiqueIds.value.includes(id) })
+  const savedCount = computed(() => items.value.length)
 
   const isPurchasable = (item: FavoriteItem) =>
     item.kind === 'product' && (item.availability === 'in-stock' || item.availability === 'low-stock')
@@ -33,9 +31,9 @@ export function useFavorites() {
   }
 
   return {
-    items: FAVORITES,
+    items,
     boutiques: BOUTIQUES,
-    favoriteIds,
+    toggleBoutique,
     followedBoutiqueIds,
     isPrivate,
     isFavorite,

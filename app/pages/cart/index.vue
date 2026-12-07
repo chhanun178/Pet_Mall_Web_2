@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Static Cart UI (frontend only). All data comes from mock state in composables/cart.
 import { formatMoney, useCart } from '~/composables/cart/useCart'
 import { MERCHANTS } from '~/composables/cart/mockData'
 import type { Merchant } from '~/types/storefront'
@@ -9,7 +8,7 @@ useHead({ title: 'Your Cart | PetMall' })
 
 const { items, savedForLater, moveSavedToCart } = useCart()
 
-const fallbackMerchant = (id: string): Merchant => ({ id, name: 'PetMall Partner Boutique', logo: '', badge: 'Verified Seller' })
+const fallbackMerchant = (id: string): Merchant => ({ id, name: id.startsWith('catalog:') ? id.slice(8) : 'PetMall Partner Boutique', logo: '', badge: 'Verified Seller' })
 
 const groups = computed(() => {
   const byMerchant = new Map<string, typeof items.value>()

@@ -3,6 +3,9 @@ import { formatMoney, useCart } from '~/composables/cart/useCart'
 import { RECOMMENDATIONS } from '~/composables/cart/mockData'
 
 const { items, add } = useCart()
+function addRecommendation({ shortDescription, ...product }: (typeof RECOMMENDATIONS)[number]) {
+  return add(product)
+}
 const inCart = (id: string) => items.value.some(item => item.id === id)
 </script>
 
@@ -22,7 +25,7 @@ const inCart = (id: string) => items.value.some(item => item.id === id)
               class="rounded-full px-3 py-1.5 text-xs font-bold transition-colors"
               :class="inCart(rec.id) ? 'bg-emerald-50 text-emerald-700' : 'bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white'"
               :aria-label="`Add ${rec.name} to cart`"
-              @click="add(rec)"
+              @click="addRecommendation(rec)"
             >{{ inCart(rec.id) ? '✓ Added' : '+ Add' }}</button>
           </div>
         </div>

@@ -25,6 +25,7 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({ middleware: ['vendor-only'] })
 import SalesHeader from '~/components/sales/SalesHeader.vue'
 import SalesStatCards from '~/components/sales/SalesStatCards.vue'
 import SalesRevenueChart from '~/components/sales/SalesRevenueChart.vue'

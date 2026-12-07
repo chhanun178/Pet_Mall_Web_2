@@ -30,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+definePageMeta({ middleware: ['vendor-only'] })
 useHead({
   title: 'Merchant Dashboard • Velvet Paws Atelier | Pet Mall',
   meta: [

@@ -67,6 +67,7 @@ const selectId = computed(() => `pet-${props.item.id}`)
           class="min-w-0 flex-1 cursor-pointer bg-transparent text-xs font-bold text-[#141b2b] focus:outline-none"
           @change="setPet(item.id, ($event.target as HTMLSelectElement).value as PetId)"
         >
+          <option value="unassigned">Unassigned</option>
           <option v-for="p in PETS" :key="p.id" :value="p.id">{{ p.name }} ({{ p.breed }})</option>
         </select>
       </div>

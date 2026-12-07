@@ -22,7 +22,7 @@ interface NavItem {
 const items = computed<NavItem[]>(() => [
   {
     label: 'Dashboard',
-    to: '/',
+    to: '/vendor/dashboard',
     icon: ['M4.5 3h4A1.5 1.5 0 0110 4.5v4A1.5 1.5 0 018.5 10h-4A1.5 1.5 0 013 8.5v-4A1.5 1.5 0 014.5 3zm11 0h4A1.5 1.5 0 0121 4.5v4a1.5 1.5 0 01-1.5 1.5h-4A1.5 1.5 0 0114 8.5v-4A1.5 1.5 0 0115.5 3zm0 11h4a1.5 1.5 0 011.5 1.5v4a1.5 1.5 0 01-1.5 1.5h-4a1.5 1.5 0 01-1.5-1.5v-4a1.5 1.5 0 011.5-1.5zm-11 0h4a1.5 1.5 0 011.5 1.5v4A1.5 1.5 0 018.5 21h-4A1.5 1.5 0 013 19.5v-4A1.5 1.5 0 014.5 14z'],
   },
   { label: 'Products', to: '/products', icon: ['M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4'] },
@@ -50,7 +50,7 @@ const items = computed<NavItem[]>(() => [
   },
 ])
 
-const isActive = (to: string) => (to === '/' ? route.path === '/' : route.path.startsWith(to))
+const isActive = (to: string) => route.path === to || route.path.startsWith(to + '/')
 </script>
 
 <template>

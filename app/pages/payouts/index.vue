@@ -1,4 +1,5 @@
 <script setup lang="ts">
+definePageMeta({ middleware: ['vendor-only'] })
 import { ref } from 'vue'
 import PayoutsHeader from '~/components/payouts/PayoutsHeader.vue'
 import PayoutsStatCards from '~/components/payouts/PayoutsStatCards.vue'

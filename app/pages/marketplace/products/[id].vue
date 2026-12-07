@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { FavoriteItem } from '~/types/storefront'
+import { useCart } from '~/composables/cart/useCart'
+import { useFavorites } from '~/composables/favorites/useFavorites'
 import BaseButton from '~/components/ui/BaseButton.vue'
 import { formatProductPrice } from '~/utils/formatProductPrice'
 import { useAuth } from '~/composables/auth/useAuth'
@@ -23,14 +26,23 @@ useSeoMeta({
 const petTypes = { all: 'All pets', dogs: 'Dogs', cats: 'Cats', other: 'Other pets' }
 
 const { isAuthenticated, isCustomer } = useAuth()
-const messageOpen = ref(false)
+const cart = useCart()
+const favorites = useFavorites()
+const messageOpen = ref(route.query.compose === '1')
+function listingItem() {
+  const p = product.value!
+  return {
+    id: p.id, name: p.name, kind: p.type, boutique: p.sellerName, merchantId: 'catalog:' + p.sellerName,
+    detail: p.subtitle, priceCents: p.priceCents, image: p.imageUrl ?? '', petId: 'unassigned',
+    category: p.type === 'service' ? 'service' : p.petType === 'cats' ? 'feline' : p.petType === 'dogs' ? 'canine' : 'general',
+    availability: !p.inStock ? 'out-of-stock' : p.type === 'service' ? 'bookable' : 'in-stock',
+    rating: 0, reviews: 0, savedOrder: Date.now(),
+  } satisfies FavoriteItem
+}
 const authReady = ref(false)
 onMounted(() => { authReady.value = true })
 
 function openMessageSeller() {
-  if (!isAuthenticated.value) {
-    return navigateTo({ path: '/auth/login', query: { redirect: route.fullPath } })
-  }
   messageOpen.value = true
 }
 </script>
@@ -111,11 +123,13 @@ function openMessageSeller() {
             </div>
           </dl>
           <div class="space-y-3 border-t border-warm-200 pt-5">
-            <BaseButton variant="primary" disabled class="w-full" aria-describedby="listing-actions-status">
+            <BaseButton variant="primary" class="w-full" :disabled="!authReady || product.type === 'service' || !product.inStock || (isAuthenticated && !isCustomer)" @click="cart.add(favorites.toCartProduct(listingItem()))">
               {{ product.type === 'service' ? 'Book service' : 'Add to cart' }}
             </BaseButton>
             <div class="grid gap-2 min-[420px]:grid-cols-2">
-              <BaseButton disabled aria-describedby="listing-actions-status">Save to favorites</BaseButton>
+              <BaseButton :disabled="!authReady || (isAuthenticated && !isCustomer)" :aria-pressed="favorites.isFavorite(product.id)" @click="favorites.toggleFavorite(listingItem())">
+                {{ favorites.isFavorite(product.id) ? 'Remove from favorites' : 'Save to favorites' }}
+              </BaseButton>
               <BaseButton
                 :disabled="!authReady || (isAuthenticated && !isCustomer)"
                 :aria-expanded="messageOpen"
@@ -125,7 +139,7 @@ function openMessageSeller() {
                 Message seller
               </BaseButton>
             </div>
-            <div v-if="messageOpen && isCustomer" id="message-seller-panel">
+            <div v-if="messageOpen && (!isAuthenticated || isCustomer)" id="message-seller-panel">
               <MarketplaceMessageSellerForm
                 :product-id="product.id"
                 :product-name="product.name"
@@ -134,7 +148,7 @@ function openMessageSeller() {
               />
             </div>
             <p id="listing-actions-status" class="text-sm text-stone-600">
-              {{ product.type === 'service' ? 'Booking' : 'Cart' }} and favorites are currently unavailable.
+              <template v-if="product.type === 'service'">Online booking is currently unavailable.</template>
               <template v-if="authReady && isAuthenticated && !isCustomer">Seller messaging is for customer accounts.</template>
             </p>
           </div>

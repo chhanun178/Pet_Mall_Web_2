@@ -41,7 +41,7 @@ const isService = computed(() => props.item.kind === 'service')
     <div class="flex flex-1 flex-col p-4">
       <p class="truncate text-[11px] font-semibold uppercase tracking-wide text-brand-600">{{ item.boutique }}</p>
       <h3 class="mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-bold leading-snug text-[#141b2b]">{{ item.name }}</h3>
-      <div class="mt-1.5 flex items-center gap-1 text-xs text-stone-500">
+      <div v-if="item.reviews" class="mt-1.5 flex items-center gap-1 text-xs text-stone-500">
         <svg class="h-3.5 w-3.5 fill-amber-400" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 00.95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 00-.36 1.12l1.07 3.29c.3.92-.76 1.69-1.54 1.12l-2.8-2.03a1 1 0 00-1.18 0l-2.8 2.03c-.78.57-1.84-.2-1.54-1.12l1.07-3.29a1 1 0 00-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 00.95-.69l1.07-3.29z" /></svg>
         <span class="font-semibold text-stone-700">{{ item.rating.toFixed(1) }}</span>
         <span>({{ item.reviews }} {{ isService ? 'bookings' : 'reviews' }})</span>

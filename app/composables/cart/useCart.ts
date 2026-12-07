@@ -1,16 +1,11 @@
-// Frontend-only cart state shared by the storefront header, Cart page and Favorites page.
-// Lives in memory (useState) for this session; there is no backend persistence yet.
-import type { CartItem, CartProductInput, FulfillmentId, PetId } from '~/types/storefront'
+import type { CartProductInput, FulfillmentId, PetId } from '~/types/storefront'
 import {
   COUPONS,
   COURIER_FEE_CENTS,
   ECO_PACKAGING_CENTS,
   FREE_DELIVERY_THRESHOLD_CENTS,
-  INITIAL_CART,
   TAX_RATE,
 } from './mockData'
-
-const MAX_QUANTITY = 10
 
 export const formatMoney = (cents: number) =>
   `$${(Math.max(0, cents) / 100).toFixed(2)}`
@@ -27,11 +22,14 @@ export function useStorefrontToast() {
 }
 
 export function useCart() {
-  const items = useState<CartItem[]>('storefront_cart_items', () => INITIAL_CART.map(item => ({ ...item })))
-  const savedForLater = useState<CartItem[]>('storefront_cart_saved', () => [])
-  const fulfillment = useState<FulfillmentId>('storefront_cart_fulfillment', () => 'courier')
-  const appliedCoupon = useState<string | null>('storefront_cart_coupon', () => null)
-  const { showToast } = useStorefrontToast()
+  const { data, change } = useShopping()
+  const items = computed(() => data.value.items)
+  const savedForLater = computed(() => data.value.savedForLater)
+  const fulfillment = computed({
+    get: () => data.value.fulfillment,
+    set: (value: FulfillmentId) => { if (value !== data.value.fulfillment) void change({ type: 'fulfillment', value }) },
+  })
+  const appliedCoupon = computed(() => data.value.coupon)
 
   const itemCount = computed(() => items.value.reduce((sum, item) => sum + item.quantity, 0))
   const subtotalCents = computed(() => items.value.reduce((sum, item) => sum + item.priceCents * item.quantity, 0))
@@ -54,60 +52,25 @@ export function useCart() {
     subtotalCents.value + shippingCents.value + packagingCents.value + taxCents.value - discountCents.value,
   )
 
-  function setQuantity(id: string, quantity: number) {
-    const item = items.value.find(entry => entry.id === id)
-    if (!item) return
-    item.quantity = Math.min(MAX_QUANTITY, Math.max(1, quantity))
-  }
+  const setQuantity = (id: string, quantity: number) => change({ type: 'quantity', id, quantity })
+  const setPet = (id: string, petId: PetId) => change({ type: 'pet', id, petId })
+  const remove = (id: string) => change({ type: 'remove', id })
+  const saveForLater = (id: string) => change({ type: 'later', id })
+  const moveSavedToCart = (id: string) => change({ type: 'restore', id })
+  const add = (product: CartProductInput) => change({ type: 'add', products: [product] })
+  const addMany = (products: CartProductInput[]) => change({ type: 'add', products })
 
-  function setPet(id: string, petId: PetId) {
-    const item = items.value.find(entry => entry.id === id)
-    if (item) item.petId = petId
-  }
-
-  function remove(id: string) {
-    const item = items.value.find(entry => entry.id === id)
-    items.value = items.value.filter(entry => entry.id !== id)
-    if (item) showToast(`Removed ${item.name}`)
-  }
-
-  function saveForLater(id: string) {
-    const item = items.value.find(entry => entry.id === id)
-    if (!item) return
-    items.value = items.value.filter(entry => entry.id !== id)
-    savedForLater.value = [...savedForLater.value.filter(entry => entry.id !== id), item]
-    showToast('Saved for later')
-  }
-
-  function moveSavedToCart(id: string) {
-    const item = savedForLater.value.find(entry => entry.id === id)
-    if (!item) return
-    savedForLater.value = savedForLater.value.filter(entry => entry.id !== id)
-    add(item, item.quantity, false)
-    showToast('Moved back to your cart')
-  }
-
-  function add(product: CartProductInput, quantity = 1, notify = true) {
-    const existing = items.value.find(entry => entry.id === product.id)
-    if (existing) {
-      existing.quantity = Math.min(MAX_QUANTITY, existing.quantity + quantity)
-    } else {
-      items.value = [...items.value, { ...product, quantity }]
-    }
-    if (notify) showToast(`Added ${product.name} to cart`)
-  }
-
-  function applyCoupon(code: string): { ok: boolean, message: string } {
+  async function applyCoupon(code: string) {
     const normalized = code.trim().toUpperCase()
     if (!normalized) return { ok: false, message: 'Enter a coupon or gift card code.' }
     const coupon = COUPONS[normalized]
     if (!coupon) return { ok: false, message: 'That code is not valid. Try PETLOVE10 or WELCOME5.' }
-    appliedCoupon.value = normalized
+    if (!await change({ type: 'coupon', value: normalized })) return { ok: false, message: 'Coupon was not applied.' }
     return { ok: true, message: `${normalized} applied: ${coupon.label}.` }
   }
 
   function removeCoupon() {
-    appliedCoupon.value = null
+    void change({ type: 'coupon', value: '' })
   }
 
   return {
@@ -130,6 +93,7 @@ export function useCart() {
     saveForLater,
     moveSavedToCart,
     add,
+    addMany,
     applyCoupon,
     removeCoupon,
   }

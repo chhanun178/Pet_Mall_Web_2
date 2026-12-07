@@ -1,4 +1,5 @@
 <script setup lang="ts">
+definePageMeta({ middleware: ['vendor-only'] })
 import { ref } from 'vue'
 import SettingsHeader from '~/components/settings/SettingsHeader.vue'
 import SettingsTabs, { type SettingsTabId } from '~/components/settings/SettingsTabs.vue'

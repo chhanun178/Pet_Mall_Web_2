@@ -47,7 +47,7 @@ const iconClass = 'relative grid h-9 w-9 place-items-center rounded-full text-st
     </form>
 
     <div class="flex shrink-0 items-center gap-0.5">
-      <NuxtLink to="/chat" :class="[iconClass, 'max-sm:hidden']" aria-label="Messages" title="Messages">
+      <NuxtLink to="/messages" :class="[iconClass, 'max-sm:hidden']" aria-label="Messages" title="Messages">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
         </svg>

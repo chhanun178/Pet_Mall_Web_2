@@ -72,6 +72,7 @@ function fillDemoCredentials() {
 
 function handleGoogleSignIn() {
   const apiBase = (config.public.apiBase as string) || 'http://localhost:4000'
+  sessionStorage.setItem('pm.oauthReturn', safeRedirectPath(route.query.redirect))
   window.location.href = `${apiBase}/api/v1/auth/google`
 }
 
@@ -91,8 +92,9 @@ async function handleSubmit() {
       expectedRole: expectedApiRole.value,
     })
 
-    const defaultRoute = res.user.role === 'VENDOR' ? '/' : '/profile'
-    await navigateTo(safeRedirectPath(route.query.redirect, defaultRoute))
+    const defaultRoute = res.user.role === 'VENDOR' ? '/vendor/dashboard' : '/'
+    const target = safeRedirectPath(route.query.redirect, defaultRoute)
+    await navigateTo(isVendor.value && !inventorySignIn.value && target.includes('resume=') ? defaultRoute : target)
   } catch (error: unknown) {
     const fetchErr = error as {
       data?: {
@@ -105,7 +107,7 @@ async function handleSubmit() {
     if (fetchErr?.data?.requiresOtpVerification) {
       await navigateTo({
         path: '/auth/verify-otp',
-        query: { email: fetchErr.data.email || email.value.trim() },
+        query: { redirect: route.query.redirect, email: fetchErr.data.email || email.value.trim() },
       })
       return
     }
@@ -333,7 +335,7 @@ async function handleSubmit() {
               </label>
 
               <NuxtLink
-                :to="{ path: '/auth/forgot-password', query: isVendor ? { role: 'vendor' } : undefined }"
+                :to="{ path: '/auth/forgot-password', query: { role: isVendor ? 'vendor' : undefined, redirect: route.query.redirect } }"
                 class="text-xs font-medium hover:underline"
                 :class="isVendor ? 'text-[#1B6B52]' : 'text-brand-600'"
               >
@@ -400,7 +402,7 @@ async function handleSubmit() {
         <!-- Bottom Footer Link (Customer Register Only) -->
         <p v-if="!isVendor" class="mt-4 [@media(max-height:759px)]:mt-3 text-center text-xs text-stone-500">
           Don't have an account?
-          <NuxtLink to="/auth/register" class="font-semibold text-brand-600 hover:underline ml-1">
+          <NuxtLink :to="{ path: '/auth/register', query: { redirect: route.query.redirect } }" class="font-semibold text-brand-600 hover:underline ml-1">
             Create an account
           </NuxtLink>
         </p>

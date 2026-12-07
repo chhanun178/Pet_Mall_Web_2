@@ -36,6 +36,8 @@ function submit() {
     <nav aria-label="Marketplace navigation" class="flex gap-4 text-sm font-bold text-stone-700 lg:gap-6">
       <NuxtLink to="/marketplace?type=product#catalog" :aria-current-value="route.query.type === 'product' ? 'page' : 'false'" class="hover:text-brand-700 hover:underline">Products</NuxtLink>
       <NuxtLink to="/marketplace?type=service#catalog" :aria-current-value="route.query.type === 'service' ? 'page' : 'false'" class="hover:text-brand-700 hover:underline">Services</NuxtLink>
+      <NuxtLink to="/favorites" class="hover:text-brand-700 hover:underline">Favorites</NuxtLink>
+      <NuxtLink to="/cart" class="hover:text-brand-700 hover:underline">Cart</NuxtLink>
     </nav>
   </div>
 </template>

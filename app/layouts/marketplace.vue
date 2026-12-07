@@ -5,7 +5,7 @@
         Browse all pet products and services <span aria-hidden="true">→</span>
       </NuxtLink>
     </div>
-    <LayoutAppHeader home-to="/marketplace" hide-notifications responsive-navigation>
+    <LayoutAppHeader home-to="/" hide-notifications responsive-navigation>
       <template #navigation>
         <MarketplaceCatalogNavigation />
       </template>

@@ -1,6 +1,6 @@
 // Customer storefront types for the static Cart & Favorites UI (frontend mock data only).
 
-export type PetId = 'buster' | 'milo' | 'luna'
+export type PetId = 'unassigned' | 'buster' | 'milo' | 'luna'
 
 export interface PetProfile {
   id: PetId
@@ -37,7 +37,7 @@ export interface Recommendation extends CartProductInput {
 }
 
 export type FavoriteKind = 'product' | 'service'
-export type FavoriteCategory = 'canine' | 'feline' | 'service'
+export type FavoriteCategory = 'general' | 'canine' | 'feline' | 'service'
 export type Availability = 'in-stock' | 'low-stock' | 'out-of-stock' | 'bookable'
 
 export interface FavoriteItem {
