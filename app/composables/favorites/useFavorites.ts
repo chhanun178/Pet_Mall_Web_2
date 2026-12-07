@@ -1,14 +1,20 @@
 import type { CartProductInput, FavoriteItem } from '~/types/storefront'
 import { BOUTIQUES } from './mockData'
 
+/**
+ * Favorites view over /api/v1/customer/favorites (products only).
+ * Followed boutiques and the privacy flag still use the account blob until
+ * boutique profiles exist in the backend.
+ */
 export function useFavorites() {
-  const { data, change } = useShopping()
+  const { data, status, change } = useShopping()
   const items = computed(() => data.value.favorites)
   const followedBoutiqueIds = computed(() => data.value.followed)
   const isPrivate = computed({
     get: () => data.value.privateWishlist,
     set: (value: boolean) => { void change({ type: 'privateWishlist', value }) },
   })
+  const loading = computed(() => status.value === 'loading')
   const isFavorite = (id: string) => items.value.some(item => item.id === id)
   const toggleFavorite = (item: FavoriteItem) => change({ type: 'favorite', item, saved: !isFavorite(item.id) })
   const toggleBoutique = (id: string) => change({ type: 'follow', id, followed: !followedBoutiqueIds.value.includes(id) })
@@ -32,6 +38,7 @@ export function useFavorites() {
 
   return {
     items,
+    loading,
     boutiques: BOUTIQUES,
     toggleBoutique,
     followedBoutiqueIds,

@@ -7,12 +7,12 @@ import type { FavoriteCategory, FavoriteItem, PetId } from '~/types/storefront'
 definePageMeta({ layout: 'storefront' })
 useHead({ title: 'Favorites & Wishlist | PetMall' })
 
-const { items: saved, boutiques, toggleBoutique, followedBoutiqueIds, isFavorite, savedCount, toggleFavorite, isPurchasable, toCartProduct } = useFavorites()
+const { items: saved, loading, boutiques, toggleBoutique, followedBoutiqueIds, isFavorite, savedCount, toggleFavorite, isPurchasable, toCartProduct } = useFavorites()
 const cart = useCart()
 const { showToast } = useStorefrontToast()
 
 type Tab = 'all' | FavoriteCategory | 'boutiques'
-type AvailabilityFilter = 'all' | 'in-stock' | 'low-stock' | 'out-of-stock' | 'bookable'
+type AvailabilityFilter = 'all' | 'in-stock' | 'low-stock' | 'out-of-stock' | 'unavailable' | 'bookable'
 type Sort = 'recent' | 'price-asc' | 'price-desc' | 'rating'
 
 const INITIAL_VISIBLE = 8
@@ -190,6 +190,7 @@ const chipClass = (active: boolean) => active
             <option value="in-stock">In stock</option>
             <option value="low-stock">Low stock</option>
             <option value="out-of-stock">Back-order</option>
+            <option value="unavailable">Unavailable</option>
             <option value="bookable">Bookable services</option>
           </select>
           <label class="sr-only" for="favorites-sort">Sort by</label>
@@ -226,6 +227,13 @@ const chipClass = (active: boolean) => active
               @move-to-cart="moveToCart(item)"
               @book="showToast(`Booking for ${item.name} opens soon`)"
             />
+          </div>
+          <div v-else-if="loading" class="rounded-2xl border border-warm-200 bg-white px-6 py-12 text-center" aria-busy="true">
+            <p role="status" class="text-sm text-stone-500">Loading your favorites…</p>
+          </div>
+          <div v-else-if="!saved.length" class="rounded-2xl border border-dashed border-warm-300 bg-white px-6 py-12 text-center">
+            <p class="text-sm font-semibold">You haven't saved any products yet.</p>
+            <NuxtLink to="/marketplace" class="mt-3 inline-block text-xs font-bold text-brand-600 hover:underline">Browse the marketplace</NuxtLink>
           </div>
           <div v-else class="rounded-2xl border border-dashed border-warm-300 bg-white px-6 py-12 text-center">
             <p class="text-sm font-semibold">No saved items match these filters.</p>

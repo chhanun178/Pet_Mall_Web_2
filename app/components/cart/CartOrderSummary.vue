@@ -3,7 +3,7 @@ import { formatMoney, useCart, useStorefrontToast } from '~/composables/cart/use
 
 const {
   items, itemCount, subtotalCents, shippingCents, packagingCents, taxCents, discountCents, totalCents,
-  fulfillment, appliedCoupon, applyCoupon, removeCoupon,
+  fulfillment, appliedCoupon, couponMessage, applyCoupon, removeCoupon, taxRatePercent, canCheckout,
 } = useCart()
 const { showToast } = useStorefrontToast()
 
@@ -47,7 +47,7 @@ function previewOnly(action: string) {
         <dd class="font-semibold">{{ formatMoney(packagingCents) }}</dd>
       </div>
       <div class="flex justify-between gap-4">
-        <dt class="text-stone-500">Estimated tax (8%)</dt>
+        <dt class="text-stone-500">Estimated tax<template v-if="taxRatePercent !== null"> ({{ taxRatePercent }}%)</template></dt>
         <dd class="font-semibold">{{ formatMoney(taxCents) }}</dd>
       </div>
       <div class="flex justify-between gap-4">
@@ -75,6 +75,7 @@ function previewOnly(action: string) {
         <span class="rounded-full bg-emerald-50 px-2 py-0.5 font-bold text-emerald-700">{{ appliedCoupon }}</span>
         <button type="button" class="font-semibold text-stone-500 hover:text-red-600" @click="clearCoupon">Remove</button>
       </p>
+      <p v-if="couponMessage" class="mt-1 text-xs text-amber-700" role="status">{{ couponMessage }}</p>
     </form>
 
     <div class="mt-5 flex items-baseline justify-between border-t border-warm-200 pt-4">
@@ -85,7 +86,7 @@ function previewOnly(action: string) {
     <button
       type="button"
       class="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-600 text-sm font-bold text-white shadow-sm shadow-brand-600/30 transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
-      :disabled="empty"
+      :disabled="empty || !canCheckout"
       @click="previewOnly('Checkout')"
     >
       Proceed to Checkout <span aria-hidden="true">→</span>

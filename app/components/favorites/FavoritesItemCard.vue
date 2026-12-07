@@ -7,12 +7,14 @@ defineEmits<{ toggle: [], 'move-to-cart': [], book: [] }>()
 
 const availabilityMeta: Record<Availability, { label: string, class: string }> = {
   'in-stock': { label: 'In Stock', class: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
-  'low-stock': { label: 'Only 3 Left', class: 'bg-amber-50 text-amber-700 border-amber-200' },
+  'low-stock': { label: 'Low Stock', class: 'bg-amber-50 text-amber-700 border-amber-200' },
   'out-of-stock': { label: 'Back-Order', class: 'bg-stone-100 text-stone-600 border-stone-200' },
+  'unavailable': { label: 'Unavailable', class: 'bg-stone-100 text-stone-600 border-stone-200' },
   'bookable': { label: 'Slots Open', class: 'bg-sky-50 text-sky-700 border-sky-200' },
 }
 const badge = computed(() => availabilityMeta[props.item.availability])
 const isService = computed(() => props.item.kind === 'service')
+const soldOut = computed(() => props.item.availability === 'out-of-stock' || props.item.availability === 'unavailable')
 </script>
 
 <template>
@@ -64,12 +66,12 @@ const isService = computed(() => props.item.kind === 'service')
           class="rounded-full px-3.5 py-2 text-xs font-bold transition-colors disabled:cursor-not-allowed"
           :class="inCart
             ? 'bg-emerald-50 text-emerald-700'
-            : item.availability === 'out-of-stock'
+            : soldOut
               ? 'bg-stone-100 text-stone-400'
               : 'bg-brand-600 text-white hover:bg-brand-700'"
-          :disabled="item.availability === 'out-of-stock'"
+          :disabled="soldOut"
           @click="$emit('move-to-cart')"
-        >{{ inCart ? '✓ In Cart' : item.availability === 'out-of-stock' ? 'Unavailable' : 'Move to Cart' }}</button>
+        >{{ inCart ? '✓ In Cart' : soldOut ? 'Unavailable' : 'Move to Cart' }}</button>
       </div>
     </div>
   </article>

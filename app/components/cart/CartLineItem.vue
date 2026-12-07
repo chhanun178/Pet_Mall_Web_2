@@ -7,6 +7,7 @@ const props = defineProps<{ item: CartItem }>()
 const { setQuantity, setPet, remove, saveForLater } = useCart()
 
 const pet = computed(() => PETS.find(p => p.id === props.item.petId))
+const maxQuantity = computed(() => props.item.maxQuantity ?? 10)
 const selectId = computed(() => `pet-${props.item.id}`)
 </script>
 
@@ -46,7 +47,7 @@ const selectId = computed(() => `pet-${props.item.id}`)
           <button
             type="button"
             class="grid h-9 w-9 place-items-center rounded-full text-lg font-bold text-stone-600 hover:text-brand-600 disabled:opacity-30"
-            :disabled="item.quantity >= 10"
+            :disabled="item.quantity >= maxQuantity"
             aria-label="Increase quantity"
             @click="setQuantity(item.id, item.quantity + 1)"
           >+</button>
@@ -57,6 +58,8 @@ const selectId = computed(() => `pet-${props.item.id}`)
           <button type="button" class="text-stone-500 hover:text-red-600" @click="remove(item.id)">Remove</button>
         </div>
       </div>
+
+      <p v-if="item.issue" class="rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800" role="status">{{ item.issue }}</p>
 
       <div class="flex items-center gap-2 rounded-xl bg-[#fbf5f4] px-3 py-2">
         <img v-if="pet" :src="pet.image" alt="" class="h-6 w-6 rounded-full object-cover" loading="lazy">
