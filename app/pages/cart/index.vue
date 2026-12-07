@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { formatMoney, useCart } from '~/composables/cart/useCart'
-import { MERCHANTS } from '~/composables/cart/mockData'
 import type { Merchant } from '~/types/storefront'
 
 definePageMeta({ layout: 'storefront' })
 useHead({ title: 'Your Cart | PetMall' })
 
-const { items, savedForLater, moveSavedToCart } = useCart()
+const { items, savedForLater, moveSavedToCart, loading } = useCart()
 
-const fallbackMerchant = (id: string): Merchant => ({ id, name: id.startsWith('catalog:') ? id.slice(8) : 'PetMall Partner Boutique', logo: '', badge: 'Verified Seller' })
+const merchantFor = (id: string, name?: string): Merchant => ({ id, name: name || 'PetMall Partner Boutique', logo: '', badge: 'Verified Seller' })
 
 const groups = computed(() => {
   const byMerchant = new Map<string, typeof items.value>()
@@ -16,7 +15,7 @@ const groups = computed(() => {
     byMerchant.set(item.merchantId, [...(byMerchant.get(item.merchantId) ?? []), item])
   }
   return [...byMerchant.entries()].map(([id, groupItems]) => ({
-    merchant: MERCHANTS[id] ?? fallbackMerchant(id),
+    merchant: merchantFor(id, groupItems[0]?.merchantName),
     items: groupItems,
   }))
 })
@@ -42,6 +41,9 @@ const groups = computed(() => {
         <template v-if="groups.length">
           <CartMerchantGroup v-for="group in groups" :key="group.merchant.id" :merchant="group.merchant" :items="group.items" />
         </template>
+        <section v-else-if="loading" class="rounded-2xl border border-warm-200 bg-white px-6 py-12 text-center" aria-busy="true">
+          <p role="status" class="text-sm text-stone-500">Loading your cart…</p>
+        </section>
         <section v-else class="rounded-2xl border border-dashed border-warm-300 bg-white px-6 py-12 text-center">
           <p class="text-4xl" aria-hidden="true">🐾</p>
           <h2 class="mt-3 text-base font-bold">Your cart is empty</h2>

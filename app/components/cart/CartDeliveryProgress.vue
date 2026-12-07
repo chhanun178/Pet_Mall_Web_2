@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { formatMoney, useCart } from '~/composables/cart/useCart'
-import { FREE_DELIVERY_THRESHOLD_CENTS } from '~/composables/cart/mockData'
 
-const { subtotalCents, remainingForFreeDeliveryCents, freeDeliveryProgress } = useCart()
+const { subtotalCents, remainingForFreeDeliveryCents, freeDeliveryProgress, freeDeliveryThresholdCents: FREE_DELIVERY_THRESHOLD_CENTS } = useCart()
 const qualified = computed(() => remainingForFreeDeliveryCents.value === 0)
 </script>
 
@@ -20,7 +19,7 @@ const qualified = computed(() => remainingForFreeDeliveryCents.value === 0)
             <template v-if="qualified">You've unlocked free express local courier delivery! 🎉</template>
             <template v-else>You're <span class="text-brand-600">{{ formatMoney(remainingForFreeDeliveryCents) }}</span> away from free express local courier delivery</template>
           </h2>
-          <p class="mt-0.5 text-xs text-stone-500">Same-day doorstep drop-off from local artisan stalls on orders over {{ formatMoney(FREE_DELIVERY_THRESHOLD_CENTS) }}.</p>
+          <p v-if="FREE_DELIVERY_THRESHOLD_CENTS" class="mt-0.5 text-xs text-stone-500">Same-day doorstep drop-off from local artisan stalls on orders over {{ formatMoney(FREE_DELIVERY_THRESHOLD_CENTS) }}.</p>
         </div>
       </div>
       <dl class="grid shrink-0 grid-cols-3 gap-4 text-xs sm:text-right">

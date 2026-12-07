@@ -1,11 +1,4 @@
 import type { CartProductInput, FulfillmentId, PetId } from '~/types/storefront'
-import {
-  COUPONS,
-  COURIER_FEE_CENTS,
-  ECO_PACKAGING_CENTS,
-  FREE_DELIVERY_THRESHOLD_CENTS,
-  TAX_RATE,
-} from './mockData'
 
 export const formatMoney = (cents: number) =>
   `$${(Math.max(0, cents) / 100).toFixed(2)}`
@@ -21,36 +14,41 @@ export function useStorefrontToast() {
   return { toastMessage: message, showToast }
 }
 
+/**
+ * Cart view over the server cart (GET/POST/PATCH/DELETE /api/v1/customer/cart).
+ * Every amount here comes from the server's `summary`; nothing is priced in the browser.
+ */
 export function useCart() {
-  const { data, change } = useShopping()
+  const { data, cart, pricing, status, change, applyCoupon: applyServerCoupon } = useShopping()
   const items = computed(() => data.value.items)
   const savedForLater = computed(() => data.value.savedForLater)
   const fulfillment = computed({
     get: () => data.value.fulfillment,
     set: (value: FulfillmentId) => { if (value !== data.value.fulfillment) void change({ type: 'fulfillment', value }) },
   })
-  const appliedCoupon = computed(() => data.value.coupon)
+  const appliedCoupon = computed(() => cart.value?.coupon?.code ?? '')
+  /** Why a saved coupon is not discounting right now (e.g. minimum spend), if so. */
+  const couponMessage = computed(() => cart.value?.coupon && !cart.value.coupon.applied ? cart.value.coupon.message : null)
+  const loading = computed(() => status.value === 'loading')
+  const canCheckout = computed(() => cart.value?.canCheckout ?? false)
 
-  const itemCount = computed(() => items.value.reduce((sum, item) => sum + item.quantity, 0))
-  const subtotalCents = computed(() => items.value.reduce((sum, item) => sum + item.priceCents * item.quantity, 0))
-  const remainingForFreeDeliveryCents = computed(() => Math.max(0, FREE_DELIVERY_THRESHOLD_CENTS - subtotalCents.value))
-  const freeDeliveryProgress = computed(() => Math.min(100, Math.round((subtotalCents.value / FREE_DELIVERY_THRESHOLD_CENTS) * 100)))
+  const summary = computed(() => cart.value?.summary)
+  const freeDeliveryThresholdCents = computed(() => pricing.value?.freeShippingThresholdCents ?? 0)
+  // null until the server's pricing rules have loaded (never show a made-up fee).
+  const courierFeeCents = computed(() => pricing.value?.courierFeeCents ?? null)
+  const taxRatePercent = computed(() => pricing.value ? pricing.value.taxRateBasisPoints / 100 : null)
 
-  const shippingCents = computed(() => {
-    if (!items.value.length || fulfillment.value === 'pickup') return 0
-    return remainingForFreeDeliveryCents.value === 0 ? 0 : COURIER_FEE_CENTS
-  })
-  const packagingCents = computed(() => (items.value.length ? ECO_PACKAGING_CENTS : 0))
-  const discountCents = computed(() => {
-    const coupon = appliedCoupon.value ? COUPONS[appliedCoupon.value] : undefined
-    if (!coupon) return 0
-    const raw = coupon.percent ? Math.round(subtotalCents.value * coupon.percent / 100) : (coupon.amountCents ?? 0)
-    return Math.min(raw, subtotalCents.value)
-  })
-  const taxCents = computed(() => Math.round((subtotalCents.value - discountCents.value) * TAX_RATE))
-  const totalCents = computed(() =>
-    subtotalCents.value + shippingCents.value + packagingCents.value + taxCents.value - discountCents.value,
-  )
+  const itemCount = computed(() => summary.value?.itemCount ?? 0)
+  const subtotalCents = computed(() => summary.value?.subtotalCents ?? 0)
+  const remainingForFreeDeliveryCents = computed(() => summary.value?.remainingForFreeShippingCents ?? freeDeliveryThresholdCents.value)
+  const freeDeliveryProgress = computed(() => freeDeliveryThresholdCents.value
+    ? Math.min(100, Math.round((subtotalCents.value / freeDeliveryThresholdCents.value) * 100))
+    : 0)
+  const shippingCents = computed(() => summary.value?.shippingCents ?? 0)
+  const packagingCents = computed(() => summary.value?.packagingCents ?? 0)
+  const discountCents = computed(() => summary.value?.discountCents ?? 0)
+  const taxCents = computed(() => summary.value?.taxCents ?? 0)
+  const totalCents = computed(() => summary.value?.totalCents ?? 0)
 
   const setQuantity = (id: string, quantity: number) => change({ type: 'quantity', id, quantity })
   const setPet = (id: string, petId: PetId) => change({ type: 'pet', id, petId })
@@ -63,10 +61,7 @@ export function useCart() {
   async function applyCoupon(code: string) {
     const normalized = code.trim().toUpperCase()
     if (!normalized) return { ok: false, message: 'Enter a coupon or gift card code.' }
-    const coupon = COUPONS[normalized]
-    if (!coupon) return { ok: false, message: 'That code is not valid. Try PETLOVE10 or WELCOME5.' }
-    if (!await change({ type: 'coupon', value: normalized })) return { ok: false, message: 'Coupon was not applied.' }
-    return { ok: true, message: `${normalized} applied: ${coupon.label}.` }
+    return applyServerCoupon(normalized)
   }
 
   function removeCoupon() {
@@ -78,6 +73,12 @@ export function useCart() {
     savedForLater,
     fulfillment,
     appliedCoupon,
+    couponMessage,
+    loading,
+    canCheckout,
+    freeDeliveryThresholdCents,
+    courierFeeCents,
+    taxRatePercent,
     itemCount,
     subtotalCents,
     remainingForFreeDeliveryCents,

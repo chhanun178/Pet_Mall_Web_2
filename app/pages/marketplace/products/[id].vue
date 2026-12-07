@@ -127,7 +127,7 @@ function openMessageSeller() {
               {{ product.type === 'service' ? 'Book service' : 'Add to cart' }}
             </BaseButton>
             <div class="grid gap-2 min-[420px]:grid-cols-2">
-              <BaseButton :disabled="!authReady || (isAuthenticated && !isCustomer)" :aria-pressed="favorites.isFavorite(product.id)" @click="favorites.toggleFavorite(listingItem())">
+              <BaseButton :disabled="!authReady || product.type === 'service' || (isAuthenticated && !isCustomer)" :aria-pressed="favorites.isFavorite(product.id)" @click="favorites.toggleFavorite(listingItem())">
                 {{ favorites.isFavorite(product.id) ? 'Remove from favorites' : 'Save to favorites' }}
               </BaseButton>
               <BaseButton

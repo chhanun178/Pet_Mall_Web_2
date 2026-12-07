@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { formatMoney, useCart } from '~/composables/cart/useCart'
-import { COURIER_FEE_CENTS, FREE_DELIVERY_THRESHOLD_CENTS } from '~/composables/cart/mockData'
 import type { FulfillmentId } from '~/types/storefront'
 
-const { fulfillment } = useCart()
+const { fulfillment, courierFeeCents, freeDeliveryThresholdCents } = useCart()
 
-const options: { id: FulfillmentId, title: string, lines: string[], price: string, badge: string, badgeClass: string }[] = [
+// Fees come from the server's pricing rules (GET /api/v1/shopping/pricing or the cart).
+const options = computed<{ id: FulfillmentId, title: string, lines: string[], price: string, badge: string, badgeClass: string }[]>(() => [
   {
     id: 'courier',
     title: 'Standard Fast Courier',
-    lines: ['Doorstep delivery in 1–2 hours', `Free on orders over ${formatMoney(FREE_DELIVERY_THRESHOLD_CENTS)}`],
-    price: formatMoney(COURIER_FEE_CENTS),
+    lines: ['Doorstep delivery in 1–2 hours', freeDeliveryThresholdCents.value ? `Free on orders over ${formatMoney(freeDeliveryThresholdCents.value)}` : 'Free on larger orders'],
+    price: courierFeeCents.value === null ? '—' : formatMoney(courierFeeCents.value),
     badge: 'FAST',
     badgeClass: 'bg-brand-600 text-white',
   },
@@ -22,7 +22,7 @@ const options: { id: FulfillmentId, title: string, lines: string[], price: strin
     badge: 'Ready Today',
     badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
   },
-]
+])
 </script>
 
 <template>
