@@ -132,10 +132,6 @@ async function handleSubmit() {
               <span class="text-base font-bold tracking-tight truncate">Pet Mall</span>
             </NuxtLink>
           </div>
-
-          <span class="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full border border-brand-100">
-            Customer Account
-          </span>
         </div>
 
         <!-- Heading -->

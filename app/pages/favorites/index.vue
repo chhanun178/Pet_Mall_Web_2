@@ -1,22 +1,20 @@
 <script setup lang="ts">
 import { useCart, useStorefrontToast } from '~/composables/cart/useCart'
-import { PETS } from '~/composables/cart/mockData'
 import { useFavorites } from '~/composables/favorites/useFavorites'
-import type { FavoriteCategory, FavoriteItem, PetId } from '~/types/storefront'
+import type { FavoriteCategory, FavoriteItem } from '~/types/storefront'
 
-definePageMeta({ layout: 'storefront' })
+definePageMeta({ layout: 'marketplace' })
 useHead({ title: 'Favorites & Wishlist | PetMall' })
 
-const { items: saved, loading, boutiques, toggleBoutique, followedBoutiqueIds, isFavorite, savedCount, toggleFavorite, isPurchasable, toCartProduct } = useFavorites()
+const { items: saved, loading, isFavorite, savedCount, toggleFavorite, isPurchasable, toCartProduct } = useFavorites()
 const cart = useCart()
 const { showToast } = useStorefrontToast()
 
-type Tab = 'all' | FavoriteCategory | 'boutiques'
+type Tab = 'all' | FavoriteCategory
 type AvailabilityFilter = 'all' | 'in-stock' | 'low-stock' | 'out-of-stock' | 'unavailable' | 'bookable'
 type Sort = 'recent' | 'price-asc' | 'price-desc' | 'rating'
 
 const INITIAL_VISIBLE = 8
-const activePet = ref<PetId | 'all'>('all')
 const activeTab = ref<Tab>('all')
 const search = ref('')
 const availability = ref<AvailabilityFilter>('all')
@@ -24,19 +22,16 @@ const sort = ref<Sort>('recent')
 const showAll = ref(false)
 
 const countFor = (category: FavoriteCategory) => saved.value.filter(item => item.category === category).length
-const petCount = (petId: PetId) => saved.value.filter(item => item.petId === petId).length
 
 const tabs = computed<{ id: Tab, label: string, count: number }[]>(() => [
   { id: 'all', label: 'All Saved', count: saved.value.length },
   { id: 'canine', label: 'Canine Essentials', count: countFor('canine') },
   { id: 'feline', label: 'Feline Wellness', count: countFor('feline') },
   { id: 'service', label: 'Bookmarked Services', count: countFor('service') },
-  { id: 'boutiques', label: 'Favorite Boutiques', count: followedBoutiqueIds.value.length },
 ])
 
 const summary = computed(() => [
   { label: 'Saved Items', value: String(savedCount.value), icon: '♡' },
-  { label: 'Boutiques', value: String(followedBoutiqueIds.value.length), icon: '⌂' },
   { label: 'Cruelty-Free', value: '100%', icon: '✓' },
 ])
 
@@ -51,7 +46,6 @@ const filtered = computed(() => {
   const term = search.value.trim().toLowerCase()
   return saved.value
     .filter(item => activeTab.value === 'all' || item.category === activeTab.value)
-    .filter(item => activePet.value === 'all' || item.petId === activePet.value)
     .filter(item => availability.value === 'all' || item.availability === availability.value)
     .filter(item => !term || `${item.name} ${item.boutique} ${item.detail}`.toLowerCase().includes(term))
     .sort(sorters[sort.value])
@@ -60,7 +54,7 @@ const filtered = computed(() => {
 const visible = computed(() => (showAll.value ? filtered.value : filtered.value.slice(0, INITIAL_VISIBLE)))
 const hiddenCount = computed(() => filtered.value.length - visible.value.length)
 
-watch([activeTab, activePet, availability, search, sort], () => { showAll.value = false })
+watch([activeTab, availability, search, sort], () => { showAll.value = false })
 
 const inCart = (id: string) => cart.items.value.some(entry => entry.id === id)
 
@@ -80,14 +74,9 @@ function addAllInStock() {
 
 function resetFilters() {
   activeTab.value = 'all'
-  activePet.value = 'all'
   availability.value = 'all'
   search.value = ''
 }
-
-const chipClass = (active: boolean) => active
-  ? 'border-brand-600 bg-brand-600 text-white shadow-sm shadow-brand-600/25'
-  : 'border-warm-200 bg-white text-stone-700 hover:border-brand-300'
 </script>
 
 <template>
@@ -115,7 +104,7 @@ const chipClass = (active: boolean) => active
             Synchronized across devices
           </span>
         </div>
-        <dl class="grid grid-cols-3 gap-3 sm:min-w-[420px]">
+        <dl class="grid grid-cols-2 gap-3 sm:min-w-[280px]">
           <div v-for="card in summary" :key="card.label" class="rounded-2xl border border-warm-200 bg-white px-4 py-3 shadow-card">
             <dt class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-stone-400">
               <span class="text-brand-600" aria-hidden="true">{{ card.icon }}</span>{{ card.label }}
@@ -123,31 +112,6 @@ const chipClass = (active: boolean) => active
             <dd class="mt-1 text-2xl font-bold text-[#141b2b]">{{ card.value }}</dd>
           </div>
         </dl>
-      </div>
-    </section>
-
-    <!-- Pet filters -->
-    <section aria-label="Filter by pet" class="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-      <div class="flex w-max gap-2 sm:w-auto sm:flex-wrap">
-        <button type="button" class="flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors" :class="chipClass(activePet === 'all')" :aria-pressed="activePet === 'all'" @click="activePet = 'all'">
-          🐾 All Pets ({{ saved.length }})
-        </button>
-        <button
-          v-for="pet in PETS"
-          :key="pet.id"
-          type="button"
-          class="flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-4 text-xs font-semibold transition-colors"
-          :class="chipClass(activePet === pet.id)"
-          :aria-pressed="activePet === pet.id"
-          @click="activePet = pet.id"
-        >
-          <img :src="pet.image" alt="" class="h-6 w-6 rounded-full object-cover" loading="lazy">
-          {{ pet.name }} ({{ pet.breed }})
-          <span class="opacity-70">· {{ petCount(pet.id) }}</span>
-        </button>
-        <button type="button" class="flex items-center gap-1.5 rounded-full border border-dashed border-warm-300 px-4 py-2 text-xs font-semibold text-stone-500 hover:border-brand-400 hover:text-brand-600" @click="showToast('Pet profiles are coming soon')">
-          + Add Pet Profile
-        </button>
       </div>
     </section>
 
@@ -177,7 +141,7 @@ const chipClass = (active: boolean) => active
       </div>
 
       <!-- Search + filters -->
-      <div v-if="activeTab !== 'boutiques'" class="flex flex-col gap-3 sm:flex-row">
+      <div class="flex flex-col gap-3 sm:flex-row">
         <div class="relative flex-1">
           <label for="favorites-search" class="sr-only">Search saved items</label>
           <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
@@ -205,63 +169,34 @@ const chipClass = (active: boolean) => active
 
       <!-- Results panel -->
       <div id="favorites-panel" role="tabpanel" :aria-labelledby="`tab-${activeTab}`">
-        <div v-if="activeTab === 'boutiques'" class="grid gap-4 lg:grid-cols-2">
-          <FavoritesBoutiqueCard
-            v-for="boutique in boutiques"
-            :key="boutique.id"
-            :boutique="boutique"
-            :following="followedBoutiqueIds.includes(boutique.id)"
-            @toggle="toggleBoutique(boutique.id)"
+        <div v-if="visible.length" class="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <FavoritesItemCard
+            v-for="item in visible"
+            :key="item.id"
+            :item="item"
+            :favorite="isFavorite(item.id)"
+            :in-cart="inCart(item.id)"
+            @toggle="toggleFavorite(item)"
+            @move-to-cart="moveToCart(item)"
+            @book="showToast(`Booking for ${item.name} opens soon`)"
           />
         </div>
-
-        <template v-else>
-          <div v-if="visible.length" class="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            <FavoritesItemCard
-              v-for="item in visible"
-              :key="item.id"
-              :item="item"
-              :favorite="isFavorite(item.id)"
-              :in-cart="inCart(item.id)"
-              @toggle="toggleFavorite(item)"
-              @move-to-cart="moveToCart(item)"
-              @book="showToast(`Booking for ${item.name} opens soon`)"
-            />
-          </div>
-          <div v-else-if="loading" class="rounded-2xl border border-warm-200 bg-white px-6 py-12 text-center" aria-busy="true">
-            <p role="status" class="text-sm text-stone-500">Loading your favorites…</p>
-          </div>
-          <div v-else-if="!saved.length" class="rounded-2xl border border-dashed border-warm-300 bg-white px-6 py-12 text-center">
-            <p class="text-sm font-semibold">You haven't saved any products yet.</p>
-            <NuxtLink to="/marketplace" class="mt-3 inline-block text-xs font-bold text-brand-600 hover:underline">Browse the marketplace</NuxtLink>
-          </div>
-          <div v-else class="rounded-2xl border border-dashed border-warm-300 bg-white px-6 py-12 text-center">
-            <p class="text-sm font-semibold">No saved items match these filters.</p>
-            <button type="button" class="mt-3 text-xs font-bold text-brand-600 hover:underline" @click="resetFilters">Clear filters</button>
-          </div>
-          <div v-if="hiddenCount > 0" class="mt-6 text-center">
-            <button type="button" class="rounded-full border border-warm-300 bg-white px-5 py-2.5 text-xs font-bold text-stone-700 hover:border-brand-300 hover:text-brand-700" @click="showAll = true">
-              Show {{ hiddenCount }} more saved item{{ hiddenCount === 1 ? '' : 's' }}
-            </button>
-          </div>
-        </template>
-      </div>
-    </section>
-
-    <!-- Boutiques you follow -->
-    <section v-if="activeTab !== 'boutiques'" aria-labelledby="boutiques-title">
-      <div class="mb-4 flex items-end justify-between gap-4">
-        <h2 id="boutiques-title" class="text-lg font-bold text-[#141b2b]">Boutiques You Follow</h2>
-        <button type="button" class="text-xs font-bold text-brand-600 hover:underline" @click="activeTab = 'boutiques'">View all {{ boutiques.length }}</button>
-      </div>
-      <div class="grid gap-4 lg:grid-cols-2">
-        <FavoritesBoutiqueCard
-          v-for="boutique in boutiques.slice(0, 2)"
-          :key="boutique.id"
-          :boutique="boutique"
-          :following="followedBoutiqueIds.includes(boutique.id)"
-          @toggle="toggleBoutique(boutique.id)"
-        />
+        <div v-else-if="loading" class="rounded-2xl border border-warm-200 bg-white px-6 py-12 text-center" aria-busy="true">
+          <p role="status" class="text-sm text-stone-500">Loading your favorites…</p>
+        </div>
+        <div v-else-if="!saved.length" class="rounded-2xl border border-dashed border-warm-300 bg-white px-6 py-12 text-center">
+          <p class="text-sm font-semibold">You haven't saved any products yet.</p>
+          <NuxtLink to="/marketplace" class="mt-3 inline-block text-xs font-bold text-brand-600 hover:underline">Browse the marketplace</NuxtLink>
+        </div>
+        <div v-else class="rounded-2xl border border-dashed border-warm-300 bg-white px-6 py-12 text-center">
+          <p class="text-sm font-semibold">No saved items match these filters.</p>
+          <button type="button" class="mt-3 text-xs font-bold text-brand-600 hover:underline" @click="resetFilters">Clear filters</button>
+        </div>
+        <div v-if="hiddenCount > 0" class="mt-6 text-center">
+          <button type="button" class="rounded-full border border-warm-300 bg-white px-5 py-2.5 text-xs font-bold text-stone-700 hover:border-brand-300 hover:text-brand-700" @click="showAll = true">
+            Show {{ hiddenCount }} more saved item{{ hiddenCount === 1 ? '' : 's' }}
+          </button>
+        </div>
       </div>
     </section>
 

@@ -2,7 +2,7 @@
 import { formatMoney, useCart } from '~/composables/cart/useCart'
 import type { Merchant } from '~/types/storefront'
 
-definePageMeta({ layout: 'storefront' })
+definePageMeta({ layout: 'marketplace' })
 useHead({ title: 'Your Cart | PetMall' })
 
 const { items, savedForLater, moveSavedToCart, loading } = useCart()

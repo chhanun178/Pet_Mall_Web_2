@@ -1,16 +1,17 @@
+<script setup lang="ts">
+import { useStorefrontToast } from '~/composables/cart/useCart'
+
+const { toastMessage } = useStorefrontToast()
+</script>
+
 <template>
   <div class="flex min-h-dvh flex-col bg-[#fbf5f4] font-sans text-stone-800 selection:bg-brand-500 selection:text-white">
-    <div class="bg-brand-700 px-4 py-1.5 text-center text-xs font-bold text-white">
-      <NuxtLink to="/marketplace?type=all#catalog" class="inline-flex items-center gap-1 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
-        Browse all pet products and services <span aria-hidden="true">→</span>
-      </NuxtLink>
-    </div>
     <LayoutAppHeader home-to="/" hide-notifications responsive-navigation>
       <template #navigation>
         <MarketplaceCatalogNavigation />
       </template>
     </LayoutAppHeader>
-    <main class="mx-auto w-full max-w-[1440px] flex-1 px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
+    <main class="mx-auto w-full max-w-[1440px] flex-1 px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
       <slot />
     </main>
     <LayoutTrustBadges />
@@ -34,5 +35,22 @@
         </div>
       </template>
     </LayoutAppFooter>
+
+    <transition
+      enter-active-class="transition ease-out duration-200"
+      enter-from-class="translate-y-2 opacity-0"
+      leave-active-class="transition ease-in duration-150"
+      leave-to-class="opacity-0"
+    >
+      <div
+        v-if="toastMessage"
+        role="status"
+        aria-live="polite"
+        class="fixed bottom-4 left-4 right-4 z-50 flex items-center gap-3 rounded-2xl border border-stone-800 bg-stone-900 px-4 py-3 text-sm font-medium text-white shadow-xl sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm"
+      >
+        <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald-500/20 font-bold text-emerald-400">✓</span>
+        <span>{{ toastMessage }}</span>
+      </div>
+    </transition>
   </div>
 </template>

@@ -14,11 +14,6 @@ function mobileSearch() {
 
 <template>
   <div class="flex min-h-dvh flex-col overflow-x-hidden bg-[#fbf5f4] font-sans text-[#141b2b] selection:bg-brand-500 selection:text-white">
-    <!-- Promotional announcement bar -->
-    <div class="bg-brand-700 px-4 py-1.5 text-center text-[11px] font-semibold tracking-wide text-white sm:text-xs">
-      🐾 Free express local courier on orders $45+ · Use code <span class="font-bold">PETLOVE10</span> for 10% off pet care
-    </div>
-
     <LayoutAppHeader>
       <template #navigation>
         <StorefrontHeaderNav />
