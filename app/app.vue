@@ -3,6 +3,15 @@ const { owner, notice, load, resume } = useShopping()
 const route = useRoute()
 const router = useRouter()
 onMounted(() => {
+  let noticeTimer: ReturnType<typeof setTimeout> | undefined
+  watch(notice, (value) => {
+    clearTimeout(noticeTimer)
+    if (value) {
+      noticeTimer = setTimeout(() => {
+        notice.value = ''
+      }, 5000)
+    }
+  }, { immediate: true })
   watch(owner, () => { notice.value = ''; void load() }, { immediate: true })
   watch([owner, () => route.fullPath], async () => {
     if (owner.value && route.path === '/' && route.query.oauth === 'complete' && sessionStorage.getItem('pm.oauthReturn')) {

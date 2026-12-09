@@ -2,25 +2,19 @@
 import { formatMoney, useCart } from '~/composables/cart/useCart'
 import type { FulfillmentId } from '~/types/storefront'
 
-const { fulfillment, courierFeeCents, freeDeliveryThresholdCents } = useCart()
+const { fulfillment, courierFeeCents } = useCart()
 
 // Fees come from the server's pricing rules (GET /api/v1/shopping/pricing or the cart).
-const options = computed<{ id: FulfillmentId, title: string, lines: string[], price: string, badge: string, badgeClass: string }[]>(() => [
+const options = computed<{ id: FulfillmentId, title: string, price: string }[]>(() => [
   {
     id: 'courier',
-    title: 'Standard Fast Courier',
-    lines: ['Doorstep delivery in 1–2 hours', freeDeliveryThresholdCents.value ? `Free on orders over ${formatMoney(freeDeliveryThresholdCents.value)}` : 'Free on larger orders'],
+    title: 'Courier delivery',
     price: courierFeeCents.value === null ? '—' : formatMoney(courierFeeCents.value),
-    badge: 'FAST',
-    badgeClass: 'bg-brand-600 text-white',
   },
   {
     id: 'pickup',
     title: 'Store Counter Pickup',
-    lines: ['Velvet Paws Stall, 214 Alder St, Portland', 'Free pickup · bring your order code'],
     price: 'Free',
-    badge: 'Ready Today',
-    badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
   },
 ])
 </script>
@@ -49,9 +43,7 @@ const options = computed<{ id: FulfillmentId, title: string, lines: string[], pr
         <span class="min-w-0 flex-1">
           <span class="flex flex-wrap items-center gap-2">
             <span class="text-sm font-bold text-[#141b2b]">{{ option.title }}</span>
-            <span class="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" :class="option.badgeClass">{{ option.badge }}</span>
           </span>
-          <span v-for="line in option.lines" :key="line" class="mt-1 block text-xs text-stone-500">{{ line }}</span>
         </span>
         <span class="shrink-0 text-sm font-bold" :class="option.price === 'Free' ? 'text-emerald-600' : 'text-[#141b2b]'">{{ option.price }}</span>
       </button>

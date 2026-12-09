@@ -25,7 +25,7 @@ function copyLink() {
         <div>
           <h2 id="share-title" class="text-base font-bold text-[#141b2b]">Share Wishlist with Co-Parents or Sitters</h2>
           <p class="mt-1 max-w-xl text-xs leading-relaxed text-stone-500">
-            Let a partner, family member or pet sitter see what Buster, Milo and Luna need, so nobody buys the same paw balm twice.
+            Let a partner, family member or pet sitter see what your pets need, so nobody buys the same paw balm twice.
           </p>
         </div>
       </div>

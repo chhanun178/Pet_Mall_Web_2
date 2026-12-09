@@ -1,7 +1,8 @@
 // Placeholder boutiques for the Favorites page. Saved products come from the Favorites API;
 // boutiques stay mock until vendor storefront profiles exist in the backend.
 import type { Boutique } from '~/types/storefront'
-import { photo } from '~/composables/cart/mockData'
+const photo = (id: string, size: number) =>
+  `https://images.unsplash.com/photo-${id}?w=${size}&h=${size}&fit=crop&q=75&auto=format`
 
 export const BOUTIQUES: Boutique[] = [
   {

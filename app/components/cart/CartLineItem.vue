@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import { formatMoney, useCart } from '~/composables/cart/useCart'
-import { PETS } from '~/composables/cart/mockData'
-import type { CartItem, PetId } from '~/types/storefront'
+import type { CartItem } from '~/types/storefront'
 
 const props = defineProps<{ item: CartItem }>()
-const { setQuantity, setPet, remove, saveForLater } = useCart()
+const { setQuantity, remove, saveForLater } = useCart()
 
-const pet = computed(() => PETS.find(p => p.id === props.item.petId))
 const maxQuantity = computed(() => props.item.maxQuantity ?? 10)
-const selectId = computed(() => `pet-${props.item.id}`)
 </script>
 
 <template>
@@ -61,19 +58,6 @@ const selectId = computed(() => `pet-${props.item.id}`)
 
       <p v-if="item.issue" class="rounded-xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800" role="status">{{ item.issue }}</p>
 
-      <div class="flex items-center gap-2 rounded-xl bg-[#fbf5f4] px-3 py-2">
-        <img v-if="pet" :src="pet.image" alt="" class="h-6 w-6 rounded-full object-cover" loading="lazy">
-        <label :for="selectId" class="text-xs text-stone-500">Assigned to</label>
-        <select
-          :id="selectId"
-          :value="item.petId"
-          class="min-w-0 flex-1 cursor-pointer bg-transparent text-xs font-bold text-[#141b2b] focus:outline-none"
-          @change="setPet(item.id, ($event.target as HTMLSelectElement).value as PetId)"
-        >
-          <option value="unassigned">Unassigned</option>
-          <option v-for="p in PETS" :key="p.id" :value="p.id">{{ p.name }} ({{ p.breed }})</option>
-        </select>
-      </div>
     </div>
   </article>
 </template>

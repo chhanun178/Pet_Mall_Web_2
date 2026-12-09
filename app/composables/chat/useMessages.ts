@@ -73,7 +73,9 @@ export function useUnreadMessages() {
     }
     if (import.meta.client && document.visibilityState === 'hidden') return
     try {
-      unread.value = (await api.unreadCount()).unread
+      const owner = user.value?.id
+      const count = await api.unreadCount()
+      if (user.value?.id === owner) unread.value = count.unread
     } catch {
       // Badge is best-effort; keep the last known value.
     }
@@ -92,7 +94,10 @@ export function useUnreadMessages() {
         unreadTimer = null
       }
     })
-    watch(canMessage, () => void refreshUnread())
+    watch(() => user.value?.id, () => {
+      unread.value = 0
+      void refreshUnread()
+    })
 
     const offs = [
       socket.on('message:new', ({ message }) => { if (!message.fromMe) void refreshUnread() }),

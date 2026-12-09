@@ -1,4 +1,4 @@
-import type { CartProductInput, FulfillmentId, PetId } from '~/types/storefront'
+import type { CartProductInput, FulfillmentId } from '~/types/storefront'
 
 export const formatMoney = (cents: number) =>
   `$${(Math.max(0, cents) / 100).toFixed(2)}`
@@ -30,7 +30,6 @@ export function useCart() {
   /** Why a saved coupon is not discounting right now (e.g. minimum spend), if so. */
   const couponMessage = computed(() => cart.value?.coupon && !cart.value.coupon.applied ? cart.value.coupon.message : null)
   const loading = computed(() => status.value === 'loading')
-  const canCheckout = computed(() => cart.value?.canCheckout ?? false)
 
   const summary = computed(() => cart.value?.summary)
   const freeDeliveryThresholdCents = computed(() => pricing.value?.freeShippingThresholdCents ?? 0)
@@ -51,7 +50,6 @@ export function useCart() {
   const totalCents = computed(() => summary.value?.totalCents ?? 0)
 
   const setQuantity = (id: string, quantity: number) => change({ type: 'quantity', id, quantity })
-  const setPet = (id: string, petId: PetId) => change({ type: 'pet', id, petId })
   const remove = (id: string) => change({ type: 'remove', id })
   const saveForLater = (id: string) => change({ type: 'later', id })
   const moveSavedToCart = (id: string) => change({ type: 'restore', id })
@@ -60,7 +58,7 @@ export function useCart() {
 
   async function applyCoupon(code: string) {
     const normalized = code.trim().toUpperCase()
-    if (!normalized) return { ok: false, message: 'Enter a coupon or gift card code.' }
+    if (!normalized) return { ok: false, message: 'Enter a coupon code.' }
     return applyServerCoupon(normalized)
   }
 
@@ -75,7 +73,6 @@ export function useCart() {
     appliedCoupon,
     couponMessage,
     loading,
-    canCheckout,
     freeDeliveryThresholdCents,
     courierFeeCents,
     taxRatePercent,
@@ -89,7 +86,6 @@ export function useCart() {
     taxCents,
     totalCents,
     setQuantity,
-    setPet,
     remove,
     saveForLater,
     moveSavedToCart,

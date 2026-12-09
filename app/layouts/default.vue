@@ -11,7 +11,7 @@ const services = computed(() => route.query.type === 'service')
 // and client markup identical (avoids hydration mismatches).
 const mounted = ref(false)
 onMounted(() => { mounted.value = true })
-const desktopOnly = computed(() => mounted.value && isVendor.value && !catalog.value)
+const desktopOnly = computed(() => mounted.value && isVendor.value && !catalog.value && route.meta.mobileVendor !== true)
 
 useHead(() => ({
   link: catalog.value ? [{ rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' }] : [],
