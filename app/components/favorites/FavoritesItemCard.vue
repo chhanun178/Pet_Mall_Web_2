@@ -18,10 +18,8 @@ const soldOut = computed(() => props.item.availability === 'out-of-stock' || pro
 </script>
 
 <template>
-  <article
-    class="group flex flex-col overflow-hidden rounded-2xl border border-warm-200 bg-white shadow-card transition-all hover:-translate-y-0.5 hover:shadow-card-hover"
-    :class="{ 'opacity-60': !favorite }"
-  >
+  <div class="project-card-link" :class="{ 'opacity-60': !favorite }">
+    <article class="project-card border border-warm-200">
     <div class="relative">
       <StorefrontPhoto :src="item.image" :alt="item.name" class="aspect-[4/3] w-full" />
       <span class="absolute left-3 top-3 rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide backdrop-blur" :class="badge.class">
@@ -74,5 +72,6 @@ const soldOut = computed(() => props.item.availability === 'out-of-stock' || pro
         >{{ inCart ? '✓ In Cart' : soldOut ? 'Unavailable' : 'Move to Cart' }}</button>
       </div>
     </div>
-  </article>
+    </article>
+  </div>
 </template>
