@@ -100,7 +100,7 @@ function submit() {
   <dialog
     ref="dialog"
     aria-labelledby="product-drawer-title"
-    class="product-drawer fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-full max-w-[480px] bg-white text-[#141b2b] shadow-2xl"
+    class="product-drawer pm-dialog [--dialog-from:2rem_0] fixed inset-y-0 left-auto right-0 m-0 h-dvh max-h-none w-full max-w-[480px] bg-white text-[#141b2b] shadow-2xl"
     @cancel.prevent="!saving && emit('close')"
     @click.self="!saving && emit('close')"
   >

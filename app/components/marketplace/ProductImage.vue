@@ -26,7 +26,7 @@ onMounted(() => {
       :src="src"
       :alt="alt"
       :loading="eager ? 'eager' : 'lazy'"
-      class="absolute inset-0 h-full w-full transition-transform duration-700 ease-out-expo motion-safe:group-hover:scale-[1.03]"
+      class="absolute inset-0 h-full w-full"
       :class="contain ? 'object-contain' : 'object-cover'"
       @error="failedImage = src"
     >

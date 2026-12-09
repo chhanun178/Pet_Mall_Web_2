@@ -88,7 +88,7 @@ const sortedAddresses = computed(() => [...(data.value?.addresses ?? [])]
     </div>
 
     <template v-else-if="data">
-      <section aria-labelledby="customer-name" class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-warm-200 bg-white p-4 sm:p-6">
+      <section v-reveal aria-labelledby="customer-name" class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-warm-200 bg-white p-4 sm:p-6">
         <div class="flex min-w-0 items-center gap-4">
           <ProfileAvatar :src="avatarUrl" :initials="initials" alt="Profile photo" class="size-14 text-xl sm:size-[72px]" />
           <div class="min-w-0">
@@ -110,18 +110,18 @@ const sortedAddresses = computed(() => [...(data.value?.addresses ?? [])]
         </UiBaseButton>
       </section>
 
-      <p v-if="notice" role="status" class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800">
+      <p v-if="notice" role="status" class="motion-safe:animate-reveal-up rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800">
         {{ notice }}
       </p>
 
-      <section aria-labelledby="my-pets">
+      <section v-reveal aria-labelledby="my-pets">
         <div class="mb-2 flex items-center justify-between gap-3">
           <h2 id="my-pets" class="text-base font-bold text-petdark">My Pets</h2>
           <button type="button" class="min-h-9 rounded-lg bg-brand-100 px-3 text-xs font-bold text-brand-900 hover:bg-brand-200 focus-visible:outline-brand-700" @click="openEditor({ kind: 'pet' })">
             <span aria-hidden="true">+</span> Add Pet
           </button>
         </div>
-        <ul v-if="data.pets.length" class="grid gap-3 sm:grid-cols-2">
+        <ul v-if="data.pets.length" v-reveal.group class="grid gap-3 sm:grid-cols-2">
           <li v-for="pet in data.pets" :key="pet.id" class="min-w-0">
             <ProfilePetCard :pet="pet" @edit="photoUrl => openEditor({ kind: 'pet', value: pet, photoUrl })" />
           </li>
@@ -129,12 +129,12 @@ const sortedAddresses = computed(() => [...(data.value?.addresses ?? [])]
         <p v-else class="rounded-xl border border-warm-200 bg-white px-4 py-4 text-sm text-stone-600">You haven’t added any pets yet.</p>
       </section>
 
-      <section aria-labelledby="auto-refills">
+      <section v-reveal aria-labelledby="auto-refills">
         <h2 id="auto-refills" class="mb-2 text-base font-bold text-petdark">Active Auto-Refills</h2>
         <p class="rounded-xl border border-warm-200 bg-white px-4 py-4 text-sm text-stone-600">Auto-refills are currently unavailable on PetMall.</p>
       </section>
 
-      <section aria-labelledby="recent-orders">
+      <section v-reveal aria-labelledby="recent-orders">
         <div class="mb-2 flex items-center justify-between gap-3">
           <h2 id="recent-orders" class="text-base font-bold text-petdark">Recent Orders</h2>
           <NuxtLink to="/profile/orders" class="rounded py-2 text-xs font-bold text-brand-800 hover:underline focus-visible:outline-brand-700">View All</NuxtLink>
@@ -143,7 +143,7 @@ const sortedAddresses = computed(() => [...(data.value?.addresses ?? [])]
         <p v-else class="rounded-xl border border-warm-200 bg-white px-4 py-4 text-sm text-stone-600">You have no orders yet.</p>
       </section>
 
-      <div class="grid items-start gap-4 md:grid-cols-2">
+      <div v-reveal.group class="grid items-start gap-4 md:grid-cols-2">
         <section aria-labelledby="saved-addresses" class="min-w-0 rounded-xl border border-warm-200 bg-white p-4">
           <div class="mb-2 flex items-center justify-between gap-3">
             <h2 id="saved-addresses" class="text-base font-bold text-petdark">Saved Addresses</h2>

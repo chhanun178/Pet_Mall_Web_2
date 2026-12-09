@@ -75,6 +75,28 @@ export default plugin(({ addBase, theme }) => {
       '.page-enter-from, .page-leave-to, .layout-enter-from, .layout-leave-to': {
         opacity: '0',
       },
+
+      // Native <dialog class="pm-dialog"> open/close. @starting-style gives the entry
+      // frame; allow-discrete keeps display/overlay alive while it fades out on close.
+      // Drawers set --dialog-from (e.g. `[--dialog-from:2rem_0]`) to slide sideways.
+      '.pm-dialog, .pm-dialog::backdrop': {
+        transitionProperty: 'opacity, translate, display, overlay',
+        transitionDuration: '0.2s',
+        transitionTimingFunction: 'ease-in',
+        transitionBehavior: 'allow-discrete',
+        opacity: '0',
+      },
+      '.pm-dialog': { translate: 'var(--dialog-from, 0 0.75rem)' },
+      '.pm-dialog[open], .pm-dialog[open]::backdrop': {
+        opacity: '1',
+        transitionDuration: '0.35s',
+        transitionTimingFunction: 'var(--reveal-ease-rise)',
+      },
+      '.pm-dialog[open]': { translate: '0 0' },
+      '@starting-style': {
+        '.pm-dialog[open], .pm-dialog[open]::backdrop': { opacity: '0' },
+        '.pm-dialog[open]': { translate: 'var(--dialog-from, 0 0.75rem)' },
+      },
     },
   })
 })

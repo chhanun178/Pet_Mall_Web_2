@@ -46,13 +46,18 @@ export default {
       boxShadow: {
         card: '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.02)',
         'card-hover': '0 4px 12px 0 rgba(0, 0, 0, 0.06)',
+        // Reference "project card" elevation (used by .project-card in tailwind.css)
+        project: '0 4px 12px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.06)',
+        'project-hover': '0 6px 16px rgba(0, 0, 0, 0.05), 0 18px 40px rgba(0, 0, 0, 0.09)',
       },
       // Motion tokens (see tailwind.motion.js). Easings follow the reveal reference:
-      // a soft quint-out for opacity and an expo-out for movement.
+      // a soft quint-out for opacity, an expo-out for movement, and the reference's
+      // softer curve for card hover pops.
       transitionTimingFunction: {
         DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)',
         'out-quint': 'cubic-bezier(0.22, 1, 0.36, 1)',
         'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'out-soft': 'cubic-bezier(0.25, 1, 0.5, 1)',
       },
       transitionDuration: {
         DEFAULT: '200ms',
