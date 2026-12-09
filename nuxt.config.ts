@@ -44,6 +44,9 @@ export default defineNuxtConfig({
   },
   routeRules: {
     '/**': { headers: securityHeaders },
+    // Account sessions are restored in the browser before rendering private routes.
+    '/profile': { ssr: false, isr: false, headers: { 'cache-control': 'no-store' } },
+    '/profile/**': { ssr: false, isr: false, headers: { 'cache-control': 'no-store' } },
   },
   postcss: {
     plugins: {

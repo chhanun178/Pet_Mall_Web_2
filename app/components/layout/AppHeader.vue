@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useAuth } from '~/composables/auth/useAuth'
 import { useUnreadMessages } from '~/composables/chat/useMessages'
+import { useCustomerAvatar } from '~/composables/useCustomerAvatar'
 
 withDefaults(defineProps<{
   catalog?: boolean
@@ -22,6 +23,7 @@ const {
   logout,
 } = useAuth()
 const { unread } = useUnreadMessages()
+const { avatarUrl } = useCustomerAvatar()
 </script>
 
 <template>
@@ -89,9 +91,19 @@ const { unread } = useUnreadMessages()
           <NuxtLink
             to="/profile"
             class="flex items-center gap-2 group"
+            aria-label="Account profile"
             :title="displayName"
           >
+            <ProfileAvatar
+              v-if="isCustomer"
+              :src="avatarUrl"
+              :initials="initials"
+              alt=""
+              account-icon
+              class="size-8 text-xs ring-2 ring-warm-200 transition-all group-hover:ring-brand-500/40"
+            />
             <div
+              v-else
               class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs ring-2 ring-warm-200 transition-all"
               :class="
                 isVendor

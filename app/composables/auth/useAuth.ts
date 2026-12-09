@@ -176,6 +176,16 @@ export const useAuth = () => {
     return res.user
   }
 
+  function updateCustomerDetails(id: string, fullName: string, phone: string | null) {
+    const current = user.value
+    if (current?.id !== id || !current.customerProfile) return
+    user.value = {
+      ...current,
+      phone: phone ?? undefined,
+      customerProfile: { ...current.customerProfile, fullName },
+    }
+  }
+
   async function logout(redirectTo = '/'): Promise<void> {
     loading.value = true
     try {
@@ -243,6 +253,7 @@ export const useAuth = () => {
     refreshSession,
     restoreSession,
     fetchCurrentUser,
+    updateCustomerDetails,
     logout,
     authorizedFetch,
   }

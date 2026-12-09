@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { useCustomerAvatar } from '~/composables/useCustomerAvatar'
+
 const { owner, notice, load, resume } = useShopping()
+const { watchAvatar } = useCustomerAvatar()
 const route = useRoute()
 const router = useRouter()
 onMounted(() => {
+  watchAvatar()
   let noticeTimer: ReturnType<typeof setTimeout> | undefined
   watch(notice, (value) => {
     clearTimeout(noticeTimer)

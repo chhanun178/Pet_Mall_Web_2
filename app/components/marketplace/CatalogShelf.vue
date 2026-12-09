@@ -81,14 +81,14 @@ function scroll(direction: -1 | 1) {
 </template>
 
 <style scoped>
-.shelf-track { grid-auto-columns: minmax(0, 45%); }
+.shelf-track { grid-auto-columns: minmax(0, 54%); }
 
 @media (min-width: 640px) {
-  .shelf-track { grid-auto-columns: calc((100% - 2rem) / 3); }
+  .shelf-track { grid-auto-columns: calc(((100% - 2rem) / 3) * 1.2); }
 }
 
 @media (min-width: 1024px) {
-  .shelf-track { grid-auto-columns: calc((100% - 4rem) / 5); }
+  .shelf-track { grid-auto-columns: calc(((100% - 4rem) / 5) * 1.2); }
 }
 
 .shelf-arrow {
