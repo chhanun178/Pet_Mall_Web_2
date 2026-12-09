@@ -254,7 +254,7 @@ async function remove() {
     <dialog
       ref="deleteDialog"
       aria-labelledby="delete-listing-title"
-      class="delete-dialog m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-white p-6 text-[#141b2b] shadow-2xl"
+      class="delete-dialog pm-dialog m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-white p-6 text-[#141b2b] shadow-2xl"
       @cancel.prevent="!busy && closeDelete()"
     >
       <h2 id="delete-listing-title" class="text-lg font-bold">Delete {{ deleting?.type === 'service' ? 'service' : 'product' }}?</h2>

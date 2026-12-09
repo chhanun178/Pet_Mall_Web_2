@@ -15,14 +15,14 @@ const { data: order, error, loading, load } = useCustomerData<CustomerOrderDetai
 
 <template>
   <div class="mx-auto max-w-[960px] space-y-4 py-3">
-    <NuxtLink to="/profile/orders" class="text-sm font-bold text-brand-800 hover:underline">← Order History</NuxtLink>
-    <h1 class="break-all text-2xl font-bold tracking-tight text-petdark">{{ order ? `Order #${order.orderNumber}` : 'Order Details' }}</h1>
+    <NuxtLink v-reveal="'fade'" to="/profile/orders" class="text-sm font-bold text-brand-800 hover:underline">← Order History</NuxtLink>
+    <h1 v-reveal="'text'" class="break-all text-2xl font-bold tracking-tight text-petdark">{{ order ? `Order #${order.orderNumber}` : 'Order Details' }}</h1>
     <p v-if="loading" role="status" class="rounded-xl border border-warm-200 bg-white p-4 text-sm text-stone-600">Loading this order…</p>
     <div v-else-if="error" role="alert" class="rounded-xl border border-warm-200 bg-white p-4 text-sm">
       <p class="mb-2 text-red-700">{{ error }}</p>
       <UiBaseButton @click="load">Try again</UiBaseButton>
     </div>
-    <section v-else-if="order" aria-label="Order summary" class="space-y-4 rounded-xl border border-warm-200 bg-white p-4 sm:p-6">
+    <section v-else-if="order" v-reveal aria-label="Order summary" class="space-y-4 rounded-xl border border-warm-200 bg-white p-4 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
         <time :datetime="order.placedAt" class="text-stone-600">{{ formatProfileDate(order.placedAt) }}</time>
         <span class="rounded-full px-2 py-0.5 text-xs font-semibold" :class="orderStatuses[order.status].classes">{{ orderStatuses[order.status].label }}</span>

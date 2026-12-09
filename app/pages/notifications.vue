@@ -85,11 +85,11 @@ if (import.meta.client) {
 <template>
   <NuxtLayout :name="isVendor ? 'default' : 'marketplace'">
     <section class="mx-auto w-full max-w-3xl space-y-5 py-3" aria-labelledby="alerts-heading">
-      <header>
+      <header v-reveal="'text'">
         <h1 id="alerts-heading" class="text-3xl font-bold tracking-tight text-stone-900">Notifications</h1>
         <p class="mt-1 text-sm text-stone-600">{{ isVendor ? 'Messages from your customers.' : 'Messages from the shops you contact.' }}</p>
       </header>
-      <div class="overflow-hidden rounded-2xl border border-warm-200 bg-white shadow-card">
+      <div v-reveal class="overflow-hidden rounded-2xl border border-warm-200 bg-white shadow-card">
         <div class="flex gap-2 border-b border-warm-200 p-4" aria-label="Filter notifications" role="group">
           <button v-for="choice in filters" :key="choice" type="button"
             class="rounded-full px-4 py-2 text-sm font-semibold" :aria-pressed="filter === choice"
@@ -101,7 +101,7 @@ if (import.meta.client) {
           <button class="text-sm font-semibold text-brand-700 underline" @click="load">Try again</button>
         </div>
         <p v-else-if="loading && !items.length" class="p-8 text-center text-sm text-stone-500" role="status">Loading notifications…</p>
-        <ul v-else-if="items.length" class="divide-y divide-warm-200" :aria-busy="loading">
+        <ul v-else-if="items.length" v-reveal.group class="divide-y divide-warm-200" :aria-busy="loading">
           <li v-for="alert in items" :key="alert.conversationId" class="flex items-start gap-3 p-4 sm:p-5" :class="alert.unread && 'bg-brand-50/40'">
             <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full bg-warm-100 font-bold text-brand-700">{{ alert.sender.slice(0, 1).toUpperCase() }}</span>
             <div class="min-w-0 flex-1">
