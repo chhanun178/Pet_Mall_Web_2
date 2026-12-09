@@ -1,3 +1,5 @@
+import motion from './tailwind.motion.js'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -44,8 +46,34 @@ export default {
       boxShadow: {
         card: '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.02)',
         'card-hover': '0 4px 12px 0 rgba(0, 0, 0, 0.06)',
-      }
+      },
+      // Motion tokens (see tailwind.motion.js). Easings follow the reveal reference:
+      // a soft quint-out for opacity and an expo-out for movement.
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'out-quint': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'out-expo': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+      transitionDuration: {
+        DEFAULT: '200ms',
+      },
+      keyframes: {
+        'pm-reveal-fade': { from: { opacity: '0' }, to: { opacity: '1' } },
+        'pm-reveal-rise': { from: { translate: '0 var(--reveal-distance)' }, to: { translate: '0 0' } },
+        'pm-reveal-zoom': { from: { scale: '0.96' }, to: { scale: '1' } },
+        'pm-reveal-clip': {
+          from: { clipPath: 'inset(0 0 100% 0)', translate: '0 var(--reveal-distance)' },
+          to: { clipPath: 'inset(-0.25em)', translate: '0 0' },
+        },
+      },
+      // `backwards` (not `both`) so finished elements keep their own opacity/transform.
+      animation: {
+        'reveal-fade': 'pm-reveal-fade var(--reveal-fade-duration) var(--reveal-ease-fade) var(--reveal-delay, 0s) backwards',
+        'reveal-up': 'pm-reveal-fade var(--reveal-fade-duration) var(--reveal-ease-fade) var(--reveal-delay, 0s) backwards, pm-reveal-rise var(--reveal-rise-duration) var(--reveal-ease-rise) var(--reveal-delay, 0s) backwards',
+        'reveal-zoom': 'pm-reveal-fade var(--reveal-fade-duration) var(--reveal-ease-fade) var(--reveal-delay, 0s) backwards, pm-reveal-zoom var(--reveal-rise-duration) var(--reveal-ease-rise) var(--reveal-delay, 0s) backwards',
+        'reveal-text': 'pm-reveal-fade var(--reveal-fade-duration) var(--reveal-ease-fade) var(--reveal-delay, 0s) backwards, pm-reveal-clip var(--reveal-rise-duration) var(--reveal-ease-rise) var(--reveal-delay, 0s) backwards',
+      },
     },
   },
-  plugins: [],
+  plugins: [motion],
 }

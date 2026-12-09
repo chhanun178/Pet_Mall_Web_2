@@ -115,7 +115,7 @@ const chipClass = (active: boolean) => active
             Synchronized across devices
           </span>
         </div>
-        <dl class="grid grid-cols-3 gap-3 sm:min-w-[420px]">
+        <dl v-reveal.group class="grid grid-cols-3 gap-3 sm:min-w-[420px]">
           <div v-for="card in summary" :key="card.label" class="rounded-2xl border border-warm-200 bg-white px-4 py-3 shadow-card">
             <dt class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-stone-400">
               <span class="text-brand-600" aria-hidden="true">{{ card.icon }}</span>{{ card.label }}
@@ -127,7 +127,7 @@ const chipClass = (active: boolean) => active
     </section>
 
     <!-- Pet filters -->
-    <section aria-label="Filter by pet" class="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <section v-reveal aria-label="Filter by pet" class="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
       <div class="flex w-max gap-2 sm:w-auto sm:flex-wrap">
         <button type="button" class="flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors" :class="chipClass(activePet === 'all')" :aria-pressed="activePet === 'all'" @click="activePet = 'all'">
           🐾 All Pets ({{ saved.length }})
@@ -205,7 +205,7 @@ const chipClass = (active: boolean) => active
 
       <!-- Results panel -->
       <div id="favorites-panel" role="tabpanel" :aria-labelledby="`tab-${activeTab}`">
-        <div v-if="activeTab === 'boutiques'" class="grid gap-4 lg:grid-cols-2">
+        <div v-if="activeTab === 'boutiques'" v-reveal.group class="grid gap-4 lg:grid-cols-2">
           <FavoritesBoutiqueCard
             v-for="boutique in boutiques"
             :key="boutique.id"
@@ -216,7 +216,7 @@ const chipClass = (active: boolean) => active
         </div>
 
         <template v-else>
-          <div v-if="visible.length" class="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div v-if="visible.length" v-reveal.group class="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             <FavoritesItemCard
               v-for="item in visible"
               :key="item.id"
@@ -249,7 +249,7 @@ const chipClass = (active: boolean) => active
     </section>
 
     <!-- Boutiques you follow -->
-    <section v-if="activeTab !== 'boutiques'" aria-labelledby="boutiques-title">
+    <section v-if="activeTab !== 'boutiques'" v-reveal aria-labelledby="boutiques-title">
       <div class="mb-4 flex items-end justify-between gap-4">
         <h2 id="boutiques-title" class="text-lg font-bold text-[#141b2b]">Boutiques You Follow</h2>
         <button type="button" class="text-xs font-bold text-brand-600 hover:underline" @click="activeTab = 'boutiques'">View all {{ boutiques.length }}</button>
@@ -265,6 +265,6 @@ const chipClass = (active: boolean) => active
       </div>
     </section>
 
-    <FavoritesShareCard />
+    <FavoritesShareCard v-reveal />
   </div>
 </template>

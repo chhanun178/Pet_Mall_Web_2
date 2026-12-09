@@ -1,26 +1,26 @@
 <template>
   <div class="space-y-6">
     <!-- Storefront Identity, Period Selector & Section Subheading -->
-    <SalesHeader />
+    <SalesHeader v-reveal />
 
     <!-- 4 Key Revenue & Channel Split Cards -->
-    <SalesStatCards />
+    <SalesStatCards v-reveal.group />
 
     <!-- Middle Grid: Weekly Revenue Distribution (2 cols) + Top Grossing Offerings (1 col) -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
       <div class="lg:col-span-2">
-        <SalesRevenueChart />
+        <SalesRevenueChart v-reveal />
       </div>
       <div>
-        <SalesTopOfferings />
+        <SalesTopOfferings v-reveal />
       </div>
     </div>
 
     <!-- Recent Settlement Logs Table with Search, Filter & Pagination -->
-    <SalesSettlementTable />
+    <SalesSettlementTable v-reveal />
 
     <!-- Next Scheduled Payout Footer Card -->
-    <SalesPayoutBanner />
+    <SalesPayoutBanner v-reveal />
   </div>
 </template>
 

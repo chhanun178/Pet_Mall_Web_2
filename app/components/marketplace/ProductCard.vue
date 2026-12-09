@@ -8,7 +8,7 @@ defineProps<{ product: CatalogProduct }>()
 <template>
   <NuxtLink
     :to="`/marketplace/products/${product.id}`"
-    class="group flex h-full flex-col rounded-xl border border-warm-200 bg-white p-2 shadow-card transition-shadow hover:shadow-card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
+    class="group flex h-full flex-col rounded-xl border border-warm-200 bg-white p-2 shadow-card transition-[box-shadow,transform] hover:shadow-card-hover motion-safe:hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
   >
     <div class="relative">
       <MarketplaceProductImage :src="product.imageUrl" alt="" class="aspect-square w-full rounded-lg" />

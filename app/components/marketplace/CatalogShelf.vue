@@ -45,7 +45,7 @@ function scroll(direction: -1 | 1) {
 <template>
   <section :aria-labelledby="id" class="min-w-0 space-y-3">
     <div class="flex items-end justify-between gap-4">
-      <div class="min-w-0">
+      <div v-reveal="'text'" class="min-w-0">
         <h2 :id="id" class="text-2xl font-extrabold leading-tight tracking-tight text-stone-900 sm:text-[28px]">{{ title }}</h2>
         <p class="mt-1 text-sm text-stone-600">{{ description }}</p>
       </div>
@@ -72,7 +72,7 @@ function scroll(direction: -1 | 1) {
       <BaseButton @click="refresh()">Try again</BaseButton>
     </div>
     <p v-else-if="!data?.items.length" class="rounded-xl border border-warm-200 bg-white p-5 text-sm text-stone-600">No listings available in this section yet.</p>
-    <ul v-else ref="track" class="shelf-track grid snap-x snap-mandatory scroll-px-0.5 grid-flow-col gap-3 overflow-x-auto px-0.5 pb-2 pt-0.5 sm:gap-4" @scroll.passive="updateControls">
+    <ul v-else ref="track" v-reveal.group class="shelf-track grid snap-x snap-mandatory scroll-px-0.5 grid-flow-col gap-3 overflow-x-auto px-0.5 pb-2 pt-0.5 sm:gap-4" @scroll.passive="updateControls">
       <li v-for="product in data.items" :key="product.id" class="min-w-0 snap-start">
         <MarketplaceProductCard :product="product" />
       </li>

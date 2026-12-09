@@ -9,7 +9,7 @@ const related = computed(() => data.value?.items.filter(item => item.id !== prod
 
 <template>
   <section v-if="status === 'success' && related.length" class="space-y-4" aria-labelledby="related-listings">
-    <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <div v-reveal="'text'" class="flex flex-wrap items-baseline justify-between gap-2">
       <h2 id="related-listings" class="text-2xl font-bold tracking-tight text-stone-900">
         More {{ product.type === 'service' ? 'services' : 'products' }} in this category
       </h2>
@@ -20,7 +20,7 @@ const related = computed(() => data.value?.items.filter(item => item.id !== prod
         View category
       </NuxtLink>
     </div>
-    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
+    <ul v-reveal.group class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
       <li v-for="item in related" :key="item.id" class="min-w-0">
         <MarketplaceProductCard :product="item" />
       </li>

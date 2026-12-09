@@ -1,7 +1,7 @@
 <template>
   <div class="border-t border-b border-warm-200 bg-white py-6">
     <div class="max-w-[1600px] mx-auto px-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div v-reveal.group class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <!-- Feature 1 -->
         <div class="flex items-center gap-3.5">
           <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/80 flex items-center justify-center text-amber-700 shrink-0">

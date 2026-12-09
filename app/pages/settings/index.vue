@@ -23,13 +23,13 @@ const handleSaveChanges = () => {
 <template>
   <div class="space-y-6">
     <!-- Top Settings Header -->
-    <SettingsHeader @save-changes="handleSaveChanges" />
+    <SettingsHeader v-reveal @save-changes="handleSaveChanges" />
 
     <!-- Navigation Tabs -->
-    <SettingsTabs v-model:active-tab="activeTab" />
+    <SettingsTabs v-reveal v-model:active-tab="activeTab" />
 
     <!-- Active Tab Content -->
-    <SettingsStorefrontTab v-if="activeTab === 'storefront'" />
-    <SettingsSecondaryTab v-else :tab="activeTab" />
+    <SettingsStorefrontTab v-if="activeTab === 'storefront'" class="motion-safe:animate-reveal-up" />
+    <SettingsSecondaryTab v-else :key="activeTab" :tab="activeTab" class="motion-safe:animate-reveal-up" />
   </div>
 </template>

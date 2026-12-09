@@ -1,16 +1,16 @@
 <template>
   <div class="space-y-6">
     <!-- 1. Header with Store Identity, Status & Top Action Buttons -->
-    <OrdersHeader />
+    <OrdersHeader v-reveal />
 
     <!-- 2. The 4 Key Metric / KPI Cards (Awaiting Dispatch, Scheduled Bookings, Pickups Ready, Velocity) -->
-    <OrdersMetrics />
+    <OrdersMetrics v-reveal.group />
 
     <!-- 3. Navigation Filter Tabs (All Orders, Needs Packing, Ready for Pickup, Shipped, etc.) -->
-    <OrdersFilterTabs />
+    <OrdersFilterTabs v-reveal />
 
     <!-- 4. Search Bar with Date Range, Fulfillment Type, and Sort Dropdowns -->
-    <OrdersSearchBar />
+    <OrdersSearchBar v-reveal />
 
     <!-- 5. Active Filters Chips / Feedback Strip (Shown if filters are applied) -->
     <div
@@ -43,7 +43,7 @@
     </div>
 
     <!-- 6. Orders List Cards -->
-    <div v-if="paginatedOrders.length > 0" class="space-y-4">
+    <div v-if="paginatedOrders.length > 0" v-reveal.group class="space-y-4">
       <OrderCard
         v-for="order in paginatedOrders"
         :key="order.id"
@@ -78,7 +78,7 @@
     </div>
 
     <!-- 7. Pagination Footer -->
-    <OrdersPagination v-if="paginatedOrders.length > 0" />
+    <OrdersPagination v-if="paginatedOrders.length > 0" v-reveal />
 
     <!-- Modals & Drawers -->
     <OrderFulfillModal />

@@ -124,12 +124,12 @@ async function handleSubmit() {
 
 <template>
   <main class="flex-1 min-h-0 flex items-center justify-center p-3 sm:p-5 lg:p-6 [@media(max-height:640px)]:p-2">
-    <section
+    <section v-reveal
       class="flex w-full max-w-[1040px] max-h-full bg-white rounded-[28px] [@media(max-height:640px)]:rounded-2xl border border-warm-200 shadow-[0_12px_40px_rgba(41,37,36,0.06)] overflow-hidden"
     >
       <!-- Left Showcase Panel (Desktop) -->
       <div class="hidden lg:flex w-1/2 shrink-0 p-3">
-        <AuthShowcasePanel :mode="activeRole" fit />
+        <AuthShowcasePanel v-reveal="'image'" :mode="activeRole" fit />
       </div>
 
       <!-- Crisp Vertical Separator Line -->

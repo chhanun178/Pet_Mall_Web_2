@@ -51,7 +51,19 @@ export default defineNuxtConfig({
     },
   },
   app: {
+    // Styles: tailwind.motion.js (opacity-only, disabled for reduced motion)
+    pageTransition: { name: 'page', mode: 'out-in' },
+    layoutTransition: { name: 'layout', mode: 'out-in' },
     head: {
+      script: [
+        {
+          // Arms the v-reveal system before first paint. If the app bundle hasn't
+          // started within 4s (slow or failed JS), disarm so content is never stuck hidden.
+          key: 'pm-reveal',
+          tagPosition: 'head',
+          innerHTML: "(function(h){h.setAttribute('data-pm-reveal','');setTimeout(function(){if(!window.__pmReveal)h.removeAttribute('data-pm-reveal')},4000)})(document.documentElement)",
+        },
+      ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },

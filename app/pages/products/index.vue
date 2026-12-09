@@ -175,6 +175,7 @@ async function remove() {
 <template>
   <section v-if="canManage" class="space-y-6" aria-label="Inventory catalog">
     <ProductsHeader
+      v-reveal
       :store-name="displayName"
       :store-slug="user?.vendorProfile?.storeSlug ?? ''"
       :initials="initials"
@@ -186,7 +187,7 @@ async function remove() {
       <NuxtLink :to="{ path: '/products', query: { type: 'service' } }" :aria-current="listingType ? 'page' : undefined" :class="{ 'text-[#9d4300] underline underline-offset-4': listingType }">Services</NuxtLink>
     </nav>
 
-    <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/[0.03]">
+    <div v-reveal class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-black/[0.03]">
       <ProductFilters
         v-model:search="search"
         v-model:category="category"
@@ -267,7 +268,7 @@ async function remove() {
       </div>
     </dialog>
   </section>
-  <section v-else class="rounded-xl bg-white p-6">
+  <section v-else v-reveal class="rounded-xl bg-white p-6">
     <h1 class="text-xl font-semibold">Inventory Catalog</h1>
     <p v-if="!mounted || !initialized" role="status" class="mt-2 text-sm text-[#6b7280]">Loading inventory…</p>
     <NuxtLink v-else-if="!user" :to="{ path: '/auth/login', query: { role: 'vendor', redirect: route.fullPath } }" class="mt-2 inline-block text-sm font-semibold text-[#006398] hover:underline">Sign in to manage your inventory</NuxtLink>
