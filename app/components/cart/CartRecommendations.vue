@@ -27,7 +27,7 @@ function addRecommendation({ shortDescription: _shortDescription, ...product }: 
 <template>
   <section v-if="recommendations.length" aria-labelledby="recs-title">
     <h2 id="recs-title" class="mb-3 text-sm font-bold text-[#141b2b]">More products</h2>
-    <div class="grid gap-3 sm:grid-cols-3">
+    <div v-reveal.group class="grid gap-3 sm:grid-cols-3">
       <article v-for="rec in recommendations" :key="rec.id" class="flex gap-3 rounded-2xl border border-warm-200 bg-white p-3 shadow-card sm:flex-col">
         <StorefrontPhoto :src="rec.image" :alt="rec.name" class="aspect-square w-20 shrink-0 rounded-xl sm:w-full" />
         <div class="flex min-w-0 flex-1 flex-col">

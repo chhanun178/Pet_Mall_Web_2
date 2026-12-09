@@ -37,7 +37,7 @@ const shelves: { title: string; description: string; type: ListingType; petType:
 <template>
   <div class="space-y-4 sm:space-y-5">
     <h1 class="sr-only">PetMall Marketplace</h1>
-    <nav aria-label="Shop by pet or category" class="flex flex-wrap justify-center gap-x-3 gap-y-4 sm:gap-x-6">
+    <nav v-reveal.group aria-label="Shop by pet or category" class="flex flex-wrap justify-center gap-x-3 gap-y-4 sm:gap-x-6">
       <NuxtLink
         v-for="shortcut in shortcuts"
         :key="shortcut.label"

@@ -104,7 +104,7 @@ function resetFilters() {
             Synchronized across devices
           </span>
         </div>
-        <dl class="grid grid-cols-2 gap-3 sm:min-w-[280px]">
+        <dl v-reveal.group class="grid grid-cols-2 gap-3 sm:min-w-[280px]">
           <div v-for="card in summary" :key="card.label" class="rounded-2xl border border-warm-200 bg-white px-4 py-3 shadow-card">
             <dt class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-stone-400">
               <span class="text-brand-600" aria-hidden="true">{{ card.icon }}</span>{{ card.label }}
@@ -169,7 +169,7 @@ function resetFilters() {
 
       <!-- Results panel -->
       <div id="favorites-panel" role="tabpanel" :aria-labelledby="`tab-${activeTab}`">
-        <div v-if="visible.length" class="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div v-if="visible.length" v-reveal.group class="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           <FavoritesItemCard
             v-for="item in visible"
             :key="item.id"
@@ -200,6 +200,6 @@ function resetFilters() {
       </div>
     </section>
 
-    <FavoritesShareCard />
+    <FavoritesShareCard v-reveal />
   </div>
 </template>

@@ -44,7 +44,7 @@ function changeSort(event: Event) {
 
 <template>
   <section id="catalog" aria-labelledby="catalog-title" class="scroll-mt-32 space-y-5 md:scroll-mt-20">
-    <div class="flex flex-wrap items-end justify-between gap-3">
+    <div v-reveal="'text'" class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 id="catalog-title" class="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
           {{ filters.search ? 'Search results' : filters.type === 'service' ? 'Browse services' : filters.type === 'product' ? 'Browse products' : 'Browse the marketplace' }}
@@ -68,7 +68,7 @@ function changeSort(event: Event) {
       </div>
     </div>
 
-    <div v-if="categories.length || filters.category" role="group" aria-label="Filter by category" class="flex flex-wrap gap-2">
+    <div v-if="categories.length || filters.category" v-reveal role="group" aria-label="Filter by category" class="flex flex-wrap gap-2">
       <button
         type="button"
         class="category-button"
@@ -106,7 +106,7 @@ function changeSort(event: Event) {
         <NuxtLink to="/marketplace" class="mt-4 inline-block text-sm font-semibold text-brand-700 hover:underline">Back to marketplace</NuxtLink>
       </div>
       <template v-else>
-        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+        <ul v-reveal.group class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
           <li v-for="product in data.items" :key="product.id" class="min-w-0">
             <MarketplaceProductCard :product="product" />
           </li>

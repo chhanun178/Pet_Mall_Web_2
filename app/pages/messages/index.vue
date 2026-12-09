@@ -10,12 +10,12 @@ useSeoMeta({
 
 <template>
   <div class="space-y-4 sm:space-y-5">
-    <div>
+    <div v-reveal="'text'">
       <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">Messages</h1>
       <p class="mt-1 text-sm text-stone-600 max-sm:hidden">Questions and replies between you and the shops you buy from.</p>
     </div>
 
-    <ChatWorkspace accent="customer" height-class="md:h-[calc(100dvh-15rem)]">
+    <ChatWorkspace v-reveal="'fade'" accent="customer" height-class="md:h-[calc(100dvh-15rem)]">
       <template #empty>
         <p class="text-sm font-bold text-stone-700">No messages yet</p>
         <p class="text-xs text-stone-500">Open any product and choose “Message seller” to ask a question.</p>

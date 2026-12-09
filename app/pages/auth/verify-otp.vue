@@ -104,12 +104,12 @@ async function handleResend() {
 
 <template>
   <main class="flex-1 flex items-center justify-center p-3 sm:p-6 lg:p-8">
-    <section
+    <section v-reveal
       class="w-full max-w-[1040px] bg-white rounded-[28px] border border-warm-200 shadow-[0_12px_40px_rgba(41,37,36,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-[1fr_1px_1fr]"
     >
       <!-- Left Showcase Panel (Desktop) -->
       <div class="hidden lg:block p-4">
-        <AuthShowcasePanel mode="customer" />
+        <AuthShowcasePanel v-reveal="'image'" mode="customer" />
       </div>
 
       <!-- Crisp Vertical Separator Line -->

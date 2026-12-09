@@ -15,7 +15,7 @@ const quickReplies = [
 
 <template>
   <div class="space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div v-reveal="'text'" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
         <h1 class="text-2xl font-bold text-stone-900 tracking-tight">Customer Messages</h1>
         <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
@@ -24,7 +24,7 @@ const quickReplies = [
       </div>
     </div>
 
-    <ChatWorkspace accent="vendor" :quick-replies="quickReplies" height-class="md:h-[calc(100dvh-12.5rem)]">
+    <ChatWorkspace v-reveal="'fade'" accent="vendor" :quick-replies="quickReplies" height-class="md:h-[calc(100dvh-12.5rem)]">
       <template #empty>
         <p class="text-sm font-bold text-stone-700">No customer messages yet</p>
         <p class="text-xs text-stone-500">When a shopper messages you from a product page, it shows up here.</p>

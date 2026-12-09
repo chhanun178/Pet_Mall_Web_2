@@ -124,15 +124,17 @@ const handleDownloadStatement = (row: DisbursementRow) => {
   <div class="space-y-6">
     <!-- Top Header -->
     <PayoutsHeader
+      v-reveal
       @export-csv="handleExportCsv"
       @transfer-funds="handleTransferFunds"
     />
 
     <!-- 4 Key Balance & Payout Cards -->
-    <PayoutsStatCards :account-last4="accountLast4" />
+    <PayoutsStatCards v-reveal.group :account-last4="accountLast4" />
 
     <!-- Connected Bank Account, Schedule & Processing Fee Card -->
     <PayoutsBankingCard
+      v-reveal.group
       :selected-schedule="selectedSchedule"
       :editing-account="editingAccount"
       :bank-name="bankName"
@@ -148,6 +150,7 @@ const handleDownloadStatement = (row: DisbursementRow) => {
 
     <!-- Disbursement Ledger Table with Pagination -->
     <PayoutsLedgerTable
+      v-reveal
       :rows="disbursements"
       @download-statement="handleDownloadStatement"
     />
