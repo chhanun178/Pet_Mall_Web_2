@@ -1,11 +1,9 @@
 import type { ApiAvailability, ApiCartLine, ApiFavorite } from '~/types/shopping-api'
-import type { Availability, CartItem, FavoriteCategory, FavoriteItem, PetId } from '~/types/storefront'
+import type { Availability, CartItem, FavoriteCategory, FavoriteItem } from '~/types/storefront'
 
 export const CART_API = '/api/v1/customer/cart'
 export const FAVORITES_API = '/api/v1/customer/favorites'
 export const PRICING_API = '/api/v1/shopping/pricing'
-
-const PET_IDS: readonly PetId[] = ['unassigned', 'buster', 'milo', 'luna']
 
 const availability: Record<ApiAvailability, Availability> = {
   in_stock: 'in-stock',
@@ -32,7 +30,7 @@ export function toCartItem(line: ApiCartLine): CartItem {
     badges: [badge[product.availability]],
     merchantId: product.seller.slug || product.seller.name,
     merchantName: product.seller.name,
-    petId: PET_IDS.includes(line.petId as PetId) ? line.petId as PetId : 'unassigned',
+    petId: line.petId,
     quantity: line.quantity,
     maxQuantity: line.maxQuantity,
     issue: line.issue?.message ?? null,

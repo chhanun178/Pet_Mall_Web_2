@@ -1,21 +1,7 @@
 // Customer storefront view types for the Cart & Favorites UI.
 // Filled from the Cart/Favorites API (see app/utils/shoppingApi.ts for the mapping).
 
-export type PetId = 'unassigned' | 'buster' | 'milo' | 'luna'
-
-export interface PetProfile {
-  id: PetId
-  name: string
-  breed: string
-  image: string
-}
-
-export interface Merchant {
-  id: string
-  name: string
-  logo: string
-  badge: string
-}
+export type PetId = string
 
 export interface CartItem {
   id: string

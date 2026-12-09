@@ -22,12 +22,11 @@ const recommendations = computed<Recommendation[]>(() => (catalog.value?.items ?
 function addRecommendation({ shortDescription: _shortDescription, ...product }: Recommendation) {
   return add(product)
 }
-const inCart = (id: string) => items.value.some(item => item.id === id)
 </script>
 
 <template>
   <section v-if="recommendations.length" aria-labelledby="recs-title">
-    <h2 id="recs-title" class="mb-3 text-sm font-bold text-[#141b2b]">Pet Parents Also Added</h2>
+    <h2 id="recs-title" class="mb-3 text-sm font-bold text-[#141b2b]">More products</h2>
     <div class="grid gap-3 sm:grid-cols-3">
       <article v-for="rec in recommendations" :key="rec.id" class="flex gap-3 rounded-2xl border border-warm-200 bg-white p-3 shadow-card sm:flex-col">
         <StorefrontPhoto :src="rec.image" :alt="rec.name" class="aspect-square w-20 shrink-0 rounded-xl sm:w-full" />
@@ -38,11 +37,10 @@ const inCart = (id: string) => items.value.some(item => item.id === id)
             <span class="text-sm font-bold">{{ formatMoney(rec.priceCents) }}</span>
             <button
               type="button"
-              class="rounded-full px-3 py-1.5 text-xs font-bold transition-colors"
-              :class="inCart(rec.id) ? 'bg-emerald-50 text-emerald-700' : 'bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white'"
+              class="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700 hover:bg-brand-100"
               :aria-label="`Add ${rec.name} to cart`"
               @click="addRecommendation(rec)"
-            >{{ inCart(rec.id) ? '✓ Added' : '+ Add' }}</button>
+            >+ Add</button>
           </div>
         </div>
       </article>

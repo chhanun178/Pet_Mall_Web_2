@@ -6,7 +6,7 @@ const { toastMessage } = useStorefrontToast()
 
 <template>
   <div class="flex min-h-dvh flex-col bg-[#fbf5f4] font-sans text-stone-800 selection:bg-brand-500 selection:text-white">
-    <LayoutAppHeader home-to="/" hide-notifications responsive-navigation>
+    <LayoutAppHeader home-to="/" responsive-navigation>
       <template #navigation>
         <MarketplaceCatalogNavigation />
       </template>

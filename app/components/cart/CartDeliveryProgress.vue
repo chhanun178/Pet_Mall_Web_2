@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { formatMoney, useCart } from '~/composables/cart/useCart'
 
-const { subtotalCents, remainingForFreeDeliveryCents, freeDeliveryProgress, freeDeliveryThresholdCents: FREE_DELIVERY_THRESHOLD_CENTS } = useCart()
+const { subtotalCents, remainingForFreeDeliveryCents, freeDeliveryProgress, freeDeliveryThresholdCents } = useCart()
 const qualified = computed(() => remainingForFreeDeliveryCents.value === 0)
 </script>
 
 <template>
-  <section class="rounded-2xl border border-[#f1dcd3] bg-white p-5 shadow-card" aria-labelledby="delivery-progress-title">
+  <section v-if="freeDeliveryThresholdCents > 0" class="rounded-2xl border border-[#f1dcd3] bg-white p-5 shadow-card" aria-labelledby="delivery-progress-title">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
       <div class="flex items-start gap-3">
         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600">
@@ -16,15 +16,14 @@ const qualified = computed(() => remainingForFreeDeliveryCents.value === 0)
         </span>
         <div>
           <h2 id="delivery-progress-title" class="text-sm font-bold text-[#141b2b]">
-            <template v-if="qualified">You've unlocked free express local courier delivery! 🎉</template>
-            <template v-else>You're <span class="text-brand-600">{{ formatMoney(remainingForFreeDeliveryCents) }}</span> away from free express local courier delivery</template>
+            <template v-if="qualified">You've unlocked free courier delivery! 🎉</template>
+            <template v-else>You're <span class="text-brand-600">{{ formatMoney(remainingForFreeDeliveryCents) }}</span> away from free courier delivery</template>
           </h2>
-          <p v-if="FREE_DELIVERY_THRESHOLD_CENTS" class="mt-0.5 text-xs text-stone-500">Same-day doorstep drop-off from local artisan stalls on orders over {{ formatMoney(FREE_DELIVERY_THRESHOLD_CENTS) }}.</p>
         </div>
       </div>
       <dl class="grid shrink-0 grid-cols-3 gap-4 text-xs sm:text-right">
         <div><dt class="text-stone-400">Current</dt><dd class="font-bold text-[#141b2b]">{{ formatMoney(subtotalCents) }}</dd></div>
-        <div><dt class="text-stone-400">Minimum</dt><dd class="font-bold text-[#141b2b]">{{ formatMoney(FREE_DELIVERY_THRESHOLD_CENTS) }}</dd></div>
+        <div><dt class="text-stone-400">Minimum</dt><dd class="font-bold text-[#141b2b]">{{ formatMoney(freeDeliveryThresholdCents) }}</dd></div>
         <div><dt class="text-stone-400">Remaining</dt><dd class="font-bold" :class="qualified ? 'text-emerald-600' : 'text-brand-600'">{{ formatMoney(remainingForFreeDeliveryCents) }}</dd></div>
       </dl>
     </div>
