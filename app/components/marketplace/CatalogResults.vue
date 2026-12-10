@@ -49,9 +49,6 @@ function changeSort(event: Event) {
         <h2 id="catalog-title" class="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
           {{ filters.search ? 'Search results' : filters.type === 'service' ? 'Browse services' : filters.type === 'product' ? 'Browse products' : 'Browse the marketplace' }}
         </h2>
-        <p v-if="data && status === 'success'" class="mt-1 text-sm text-stone-600 [overflow-wrap:anywhere]" role="status">
-          {{ data.total }} {{ data.total === 1 ? 'result' : 'results' }}<span v-if="filters.search"> matching “{{ filters.search }}”</span>
-        </p>
       </div>
       <div class="flex items-center gap-2 text-sm font-semibold text-stone-700">
         <label for="catalog-sort">Sort</label>
@@ -89,6 +86,10 @@ function changeSort(event: Event) {
       </button>
     </div>
 
+    <p v-if="data && status === 'success'" class="text-sm text-stone-600 [overflow-wrap:anywhere]" role="status">
+      {{ data.total }} {{ data.total === 1 ? 'result' : 'results' }}<span v-if="filters.search"> matching “{{ filters.search }}”</span>
+    </p>
+
     <div :aria-busy="loading">
       <div v-if="loading" class="space-y-3">
         <p role="status" class="text-sm text-stone-600">Loading listings…</p>
@@ -107,7 +108,7 @@ function changeSort(event: Event) {
       </div>
       <template v-else>
         <ul v-reveal.group class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
-          <li v-for="product in data.items" :key="product.id" class="min-w-0">
+          <li v-for="product in data.items" :key="product.id" class="relative min-w-0 hover:z-10">
             <MarketplaceProductCard :product="product" />
           </li>
         </ul>

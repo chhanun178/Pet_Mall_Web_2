@@ -6,7 +6,7 @@ import type { FavoriteCategory, FavoriteItem } from '~/types/storefront'
 definePageMeta({ layout: 'marketplace' })
 useHead({ title: 'Favorites & Wishlist | PetMall' })
 
-const { items: saved, loading, isFavorite, savedCount, toggleFavorite, isPurchasable, toCartProduct } = useFavorites()
+const { items: saved, loading, isFavorite, toggleFavorite, isPurchasable, toCartProduct } = useFavorites()
 const cart = useCart()
 const { showToast } = useStorefrontToast()
 
@@ -28,11 +28,6 @@ const tabs = computed<{ id: Tab, label: string, count: number }[]>(() => [
   { id: 'canine', label: 'Canine Essentials', count: countFor('canine') },
   { id: 'feline', label: 'Feline Wellness', count: countFor('feline') },
   { id: 'service', label: 'Bookmarked Services', count: countFor('service') },
-])
-
-const summary = computed(() => [
-  { label: 'Saved Items', value: String(savedCount.value), icon: '♡' },
-  { label: 'Cruelty-Free', value: '100%', icon: '✓' },
 ])
 
 const sorters: Record<Sort, (a: FavoriteItem, b: FavoriteItem) => number> = {
@@ -93,25 +88,11 @@ function resetFilters() {
         </ol>
       </nav>
 
-      <div class="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div class="max-w-2xl">
-          <h1 class="text-2xl font-bold tracking-tight text-[#141b2b] sm:text-3xl">My Saved Favorites &amp; Wishlists</h1>
-          <p class="mt-2 text-sm leading-relaxed text-stone-500">
-            Everything you've hearted across PetMall's artisan stalls and spa studios, organized by pet so restocking and booking take seconds.
-          </p>
-          <span class="mt-3 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-semibold text-emerald-700">
-            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" aria-hidden="true" />
-            Synchronized across devices
-          </span>
-        </div>
-        <dl v-reveal.group class="grid grid-cols-2 gap-3 sm:min-w-[280px]">
-          <div v-for="card in summary" :key="card.label" class="rounded-2xl border border-warm-200 bg-white px-4 py-3 shadow-card">
-            <dt class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-stone-400">
-              <span class="text-brand-600" aria-hidden="true">{{ card.icon }}</span>{{ card.label }}
-            </dt>
-            <dd class="mt-1 text-2xl font-bold text-[#141b2b]">{{ card.value }}</dd>
-          </div>
-        </dl>
+      <div class="mt-4 max-w-2xl">
+        <h1 class="text-2xl font-bold tracking-tight text-[#141b2b] sm:text-3xl">My Saved Favorites &amp; Wishlists</h1>
+        <p class="mt-2 text-sm leading-relaxed text-stone-500">
+          Everything you've hearted across PetMall's artisan stalls and spa studios, organized by pet so restocking and booking take seconds.
+        </p>
       </div>
     </section>
 

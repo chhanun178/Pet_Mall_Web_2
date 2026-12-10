@@ -72,8 +72,8 @@ function scroll(direction: -1 | 1) {
       <BaseButton @click="refresh()">Try again</BaseButton>
     </div>
     <p v-else-if="!data?.items.length" class="rounded-xl border border-warm-200 bg-white p-5 text-sm text-stone-600">No listings available in this section yet.</p>
-    <ul v-else ref="track" v-reveal.group class="shelf-track grid snap-x snap-mandatory scroll-px-0.5 grid-flow-col gap-3 overflow-x-auto px-0.5 pb-2 pt-0.5 sm:gap-4" @scroll.passive="updateControls">
-      <li v-for="product in data.items" :key="product.id" class="min-w-0 snap-start">
+    <ul v-else ref="track" v-reveal.group class="shelf-track -mx-6 -mb-7 grid snap-x snap-mandatory scroll-px-6 grid-flow-col gap-3 overflow-x-auto px-6 pb-12 pt-5 sm:gap-4" @scroll.passive="updateControls">
+      <li v-for="product in data.items" :key="product.id" class="relative min-w-0 snap-start hover:z-10">
         <MarketplaceProductCard :product="product" />
       </li>
     </ul>
@@ -81,16 +81,6 @@ function scroll(direction: -1 | 1) {
 </template>
 
 <style scoped>
-.shelf-track { grid-auto-columns: minmax(0, 54%); }
-
-@media (min-width: 640px) {
-  .shelf-track { grid-auto-columns: calc(((100% - 2rem) / 3) * 1.2); }
-}
-
-@media (min-width: 1024px) {
-  .shelf-track { grid-auto-columns: calc(((100% - 4rem) / 5) * 1.2); }
-}
-
 .shelf-arrow {
   @apply grid size-8 place-items-center rounded-full border border-warm-200 bg-white text-stone-700 enabled:hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600 disabled:opacity-40;
 }

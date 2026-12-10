@@ -20,8 +20,8 @@ const related = computed(() => data.value?.items.filter(item => item.id !== prod
         View category
       </NuxtLink>
     </div>
-    <ul v-reveal.group class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5">
-      <li v-for="item in related" :key="item.id" class="min-w-0">
+    <ul v-reveal.group class="shelf-track -mx-6 -mb-7 grid snap-x snap-mandatory scroll-px-6 grid-flow-col gap-3 overflow-x-auto px-6 pb-12 pt-5 sm:gap-4">
+      <li v-for="item in related" :key="item.id" class="relative min-w-0 snap-start hover:z-10">
         <MarketplaceProductCard :product="item" />
       </li>
     </ul>

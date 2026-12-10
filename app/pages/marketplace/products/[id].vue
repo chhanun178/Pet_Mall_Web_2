@@ -87,9 +87,8 @@ function openMessageSeller() {
     </section>
 
     <article v-else class="space-y-6 sm:space-y-8">
-      <div class="grid items-start gap-5 md:grid-cols-2 lg:gap-8">
+      <div v-reveal class="grid items-start gap-5 md:grid-cols-2 lg:gap-8">
         <MarketplaceProductImage
-          v-reveal="'image'"
           :src="product.imageUrl"
           :alt="product.name"
           class="aspect-[5/4] w-full rounded-3xl border border-warm-200"
@@ -97,7 +96,7 @@ function openMessageSeller() {
           contain
         />
 
-        <section v-reveal class="min-w-0 space-y-5 rounded-3xl border border-warm-200 bg-white p-5 shadow-card sm:p-7" aria-labelledby="listing-name">
+        <section class="min-w-0 space-y-5 rounded-3xl border border-warm-200 bg-white p-5 shadow-card sm:p-7" aria-labelledby="listing-name">
           <div>
             <p class="mb-2 text-sm font-bold text-brand-700 [overflow-wrap:anywhere]">By {{ product.sellerName }}</p>
             <h1 id="listing-name" class="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl [overflow-wrap:anywhere]">{{ product.name }}</h1>

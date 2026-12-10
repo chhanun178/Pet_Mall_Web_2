@@ -51,37 +51,58 @@ body {
   scrollbar-width: none;
 }
 
-/* --- Card Link & Apple Hover Styles (from the reference portfolio) --- */
-@layer components {
-  .project-card-link {
-    @apply relative block h-full w-full rounded-[15px] text-inherit no-underline select-none;
-    -webkit-user-drag: none;
-    transition: transform 0.45s theme('transitionTimingFunction.out-soft');
+/* Base card wrapper */
+.project-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  position: relative;
+  border-radius: 15px;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Smooth Apple-style popup hover (desktop only; disabled on mobile & tablet) */
+@media (min-width: 1025px) and (hover: hover) {
+  .project-card-link:hover {
+    z-index: 10;
+    transform: scale(1.015);
   }
 
-  .project-card {
-    @apply flex h-full w-full flex-col overflow-hidden rounded-[15px] bg-white shadow-project;
-    transition: box-shadow 0.28s theme('transitionTimingFunction.out-soft');
+  .project-card-link:active {
+    transform: scale(0.99);
+    transition-duration: 0.15s;
   }
+}
 
-  /* Smooth Apple-style popup (desktop pointers only; off for reduced motion).
-     Keyboard focus gets the same lift as hover. */
-  @media (min-width: 1025px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .project-card-link:hover,
-    .project-card-link:focus-visible {
-      z-index: 10;
-      transform: scale(1.015);
-    }
+.project-card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.28s ease;
+}
 
-    .project-card-link:active {
-      transform: scale(0.99);
-      transition-duration: 0.15s;
-    }
+.shelf-track {
+  grid-auto-columns: minmax(0, 54%);
+}
+
+@media (min-width: 640px) {
+  .shelf-track {
+    grid-auto-columns: calc(((100% - 2rem) / 3) * 1.2);
   }
+}
 
-  @media (min-width: 1025px) and (hover: hover) {
-    .project-card-link:is(:hover, :focus-visible) .project-card {
-      @apply shadow-project-hover;
-    }
+@media (min-width: 1024px) {
+  .shelf-track {
+    grid-auto-columns: calc(((100% - 4rem) / 5) * 1.2);
   }
 }
